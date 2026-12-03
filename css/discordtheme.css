@@ -208,7 +208,7 @@ https://emoji.gg/user/bet.official
 	--discord-light-border: #424248;
 	--discord-white: #fbfbfb;
 	--discord-dark-white: #d2cece;
-	--discord-darkest-white: #82838b;
+	--discord-darkest-white: #929294;
 	--discord-darkest: #121214;
 	--discord-dark: #18181c;
 	--discord-mid: #202024;
@@ -293,11 +293,11 @@ a:link,
 a:visited,
 a:active,
 a {
-	color: #fbfbfb;
+	color: var(--discord-white);
 }
 
 a:hover {
-	color: #fbfbfb;
+	color: var(--discord-white);
 }
 
 p,
@@ -308,7 +308,7 @@ h2,
 h1,
 .sidebar h3,
 #pageContainer {
-	color: #fbfbfb;
+	color: var(--discord-white);
 }
 
 h1,
@@ -665,7 +665,7 @@ a.btn[href*="bugbox"] img[src="//static.lioden.com/images/layout/bugbox.png"] {
 
 /* themeing */
 body {
-	background: #121214;
+	background: var(--discord-darkest);
 	overflow-x: hidden;
 }
 
@@ -823,7 +823,7 @@ div.pinned-box {
 	border: 1px solid var(--discord-border);
 	padding: 11px;
 	border-radius: 10px;
-	box-shadow: #121214ad 0 5px 12px 0px;
+	box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
 	animation: .05s ease-in-out 0s 1 tooltipHover;
 	border: 1px solid var(--discord-border);
 	margin-bottom: 5px;
@@ -865,6 +865,210 @@ div.pinned-message {
 
 	p, h1, h2, h3, h4, h5, span.small {
 		margin-bottom: 10px;
+	}
+}
+
+/* ---------- custom nav "channels" aka .custom-channels stuff ------------- */
+/* there's a specific way to format these, at least for now. might have to make it easier later */
+/* and/or make a builder? idk. looks cool tho */
+
+/* sooo much calculation im SO annoyed grah grah grah */
+#fraProfileContent {
+	--channel-base-height: 23px;
+	--channel-vert-padding: calc(6.5px * 2);
+	--channel-vert-gap: calc(2px * 2);
+	--channel-height: calc(var(--channel-base-height) + var(--channel-vert-padding));
+	--events-height: calc(12px * 2 + var(--channel-height));
+	--default-channel-count: 8;
+	--default-channel-list-height: calc(var(--channel-height) * 8 + var(--events-height));
+	--topbar-height: 40px;
+	--server-name-height: 50px;
+	--layout-vert-addition: calc(var(--topbar-height) + var(--server-name-height));
+
+
+}
+
+/* fake locked channels! clickable for owner, disabled for viewers */
+
+/* checking pov */
+center:has(#player a[href*="compose"]) {
+
+	/* if true, disabled state */
+	#fraProfileContent .custom-channels {
+		a[href="https://www.lioden.com/territory.php?id=425531"] {
+			pointer-events: none;
+			opacity: 0.5;
+
+			&::before {
+				background-image: url(https://cdn3.emoji.gg/emojis/2064-text-locked.png);
+			}
+		}
+	}
+	/* if false, default stuf \/\/\/ */
+}
+
+#fraProfileContent .custom-channels {
+	/* spacing and sizing controls */
+	--h1-font: 14px;
+	--h1-line: 1.1;
+	--h1-pad-y: 8px;
+	--h1-pad-x: 0;
+	--h1-margin-top: 0px;
+	--h1-margin-bottom: 0px;
+	--h1-margin-x: 13px;
+
+	/* auto-calculates total height so both elements stay synced */
+	--h1-height: calc((var(--h1-font) * var(--h1-line)) + (var(--h1-pad-y) * 2));
+
+	width: 260px;
+	display: block;
+	position: absolute;
+	left: 0;
+	top: calc(var(--layout-vert-addition) + var(--default-channel-list-height));
+	margin-top: 12px;
+	text-align: left;
+	padding: 10px;
+
+	.channels-check {
+		appearance: none;
+		-webkit-appearance: none;
+		display: block;
+		position: relative;
+		z-index: 2;
+		opacity: 0;
+		cursor: pointer;
+
+		/* matches h1 dimensions and pulls h1 up underneath */
+		box-sizing: border-box;
+		border: 0;
+		padding: 0;
+		width: calc(100% - (var(--h1-margin-x) * 2));
+		height: var(--h1-height);
+		margin: var(--h1-margin-top) var(--h1-margin-x) calc(var(--h1-height) * -1);
+	}
+
+	input[type="checkbox"] {
+		appearance: unset;
+		background-color: blue;
+
+
+		&:hover {
+			cursor: pointer;
+		}
+
+		&:focus {
+			outline: none;
+			outline-offset: 0;
+		}
+
+		&:checked {
+			background-color: red;
+		}
+	}
+
+	h1 {
+		font-size: small;
+		color: var(--discord-darkest-white);
+		position: relative;
+		z-index: 1;
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+
+		font-size: var(--h1-font);
+		line-height: var(--h1-line);
+		height: var(--h1-height);
+		padding: 0 var(--h1-pad-x);
+		margin: 0 var(--h1-margin-x) var(--h1-margin-bottom);
+	}
+
+	h1::after {
+		background-image: url(https://cdn3.emoji.gg/emojis/9335-discord-category-collapsed-dark.png);
+		display: inline-block;
+		background-repeat: no-repeat;
+		background-size: contain;
+		background-position: center center;
+		content: " ";
+		vertical-align: bottom;
+		height: 8px;
+		width: 8px;
+		margin-left: 6px;
+		transition: transform 0.1s ease-in-out;
+	}
+
+	.channels-check:hover + h1, .channels-check:hover + br + h1 {
+		color: var(--discord-white);
+
+		&::after {
+			filter: brightness(1.5);
+		}
+	}
+
+	.channels-check:checked + h1, .channels-check:checked + br + h1  {
+		&::after {
+			transform: rotate(90deg);
+		}
+	}
+
+	.category-search:checked ~ ul:not(ul ~ ul), .category-links:checked ~ ul {
+		display: flex;
+	}
+
+	ul {
+		font-size: medium;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		text-transform: lowercase;
+		flex-direction: column;
+		width: 100%;
+		display: none;
+	}
+
+	li {
+		display: block;
+		width: 100%;
+		margin: 2px 0px;
+		text-align: left;
+		background: transparent;
+		font-weight: 100;
+		border-radius: 8px;
+		position: relative;
+		float: none;
+
+		a {
+			vertical-align: middle;
+			padding: 6.5px 13px;
+			color: var(--discord-darkest-white);
+			font-size: 16px;
+			border-radius: 8px;
+			width: 100%;
+			display: inline-flex;
+			align-items: center;
+			justify-content: flex-start;
+			align-content: center;
+			font-weight: bold;
+			
+
+			&:hover {
+				color: var(--discord-white);
+				background-color: #1d1d1e;
+				text-decoration: none;
+			}
+
+			&::before {
+				background-image: url(https://cdn3.emoji.gg/emojis/3280-text.png);
+				display: inline-block;
+				background-repeat: no-repeat;
+				background-size: 100%;
+				background-position: center center;
+				content: " ";
+				vertical-align: bottom;
+				min-height: 23px;
+				min-width: 20px;
+				margin-right: 10px;
+			}
+		}
 	}
 }
 
@@ -940,18 +1144,6 @@ input.alert-checkbox, input.pinned-check {
 
 
 input.pinned-check {
-	/* display: block;
-	margin: 5px;
-	width: 30px;
-	height: 30px;
-	position: relative;
-	-webkit-appearance: none;
-	-moz-appearance: none;
-	outline: none !important;
-	border: none !important;
-	background-image: var(--pinned-icon);
-	background-size: contain;
-	order: -999; */
 	background-image: var(--pinned-white-icon);
 
 	&:hover {
@@ -974,7 +1166,7 @@ input.pinned-check {
 		font-weight: bold;
 		padding: 11px;
 		border-radius: 10px;
-		box-shadow: #121214ad 0 5px 12px 0px;
+		box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
 		animation: .05s ease-in-out 0s 1 tooltipHover;
 		z-index: 100;
 		line-height: 16px;
@@ -1003,10 +1195,6 @@ input.alert-checkbox {
 	float: left;
 	margin-left: auto;
 	background-image: var(--notifcation-icon);
-	
-	
-	
-	
 
 	&:not(:checked):hover::after {
 		content: "Alerts";
@@ -1023,7 +1211,7 @@ input.alert-checkbox {
 		font-weight: bold;
 		padding: 11px 14px;
 		border-radius: 10px;
-		box-shadow: #121214ad 0 5px 12px 0px;
+		box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
 		animation: .05s ease-in-out 0s 1 tooltipHover;
 		z-index: 100;
 		line-height: 16px;
@@ -1076,7 +1264,7 @@ input.alert-checkbox {
 	/* margin-bottom: 0px; */
 	gap: 3px 10px;
 	align-content: center;
-	box-shadow: #121214ad 0 5px 12px 0px;
+	box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
 	animation: .05s ease-in-out 0s 1 tooltipHover;
 
 	b {
@@ -1770,7 +1958,7 @@ center table.table:has(form#frmGifting) {
 
 /* nav sidebar */
 .row:has(.navbar) {
-	background: #121214;
+	background: var(--discord-darkest);
 	width: auto;
 }
 
@@ -2456,7 +2644,7 @@ div.row.dynastycollection {
 
 /* ----------------------- topbar ----------------------------- */
 .container.topbar {
-	background-color: #121214;
+	background-color: var(--discord-darkest);
 	margin: 0px;
 	width: 100%;
 	height: 40px;
@@ -2550,7 +2738,7 @@ a[href="/inbox.php"]>span.badge {
 		font-weight: bold;
 		padding: 10px;
 		border-radius: 10px;
-		box-shadow: #121214ad 0 5px 12px 0px;
+		box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
 		animation: .05s ease-in-out 0s 1 tooltipHover;
 		z-index: 999;
 		top: 23px;
@@ -3298,48 +3486,6 @@ div.col-md-4.col-xs-6.center>a[href^="lionoverview.php"] {
 	}
 }
 
-.navbar-default .navbar-nav>li {
-	width: 100%;
-	margin: 2px 0px;
-	text-align: left;
-	background: transparent;
-	font-weight: 100;
-	border-radius: 8px;
-	position: relative;
-	float: none;
-
-	a {
-		vertical-align: middle;
-		padding: 6.5px 13px;
-		color: #82838b;
-		font-size: 16px;
-		border-radius: 8px;
-		width: 100%;
-		display: inline-flex;
-		align-items: center;
-		justify-content: flex-start;
-		align-content: center;
-		
-
-		&:hover {
-			color: var(--discord-white);
-			background-color: #1d1d1e;
-		}
-
-		&::before {
-			background-image: url(https://cdn3.emoji.gg/emojis/3280-text.png);
-			display: inline-block;
-			background-repeat: no-repeat;
-			background-size: 100%;
-			background-position: center center;
-			content: " ";
-			vertical-align: bottom;
-			min-height: 23px;
-			min-width: 20px;
-			margin-right: 10px;
-		}
-	}
-}
 
 #fraCaveList:has(> .col-md-4.col-xs-6.center) {
 	width: auto;
@@ -3892,7 +4038,7 @@ form[method="post"]:has(>#about) {
 			font-weight: bold;
 			padding: 0px;
 			border-radius: 10px;
-			box-shadow: #121214ad 0 5px 12px 0px;
+			box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
 			font-size: 13px;
 			filter: none;
 			width: fit-content;
@@ -4054,7 +4200,7 @@ form[method="post"]:has(>#about) {
 			font-weight: bold;
 			padding: 11px;
 			border-radius: 10px;
-			box-shadow: #121214ad 0 5px 12px 0px;
+			box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
 			animation: .05s ease-in-out 0s 1 tooltipHover;
 			z-index: 5;
 			cursor: default;
@@ -5060,7 +5206,7 @@ td.right_odd>a[href^="/allies.php?p=blocked"] {
 			font-weight: bold;
 			padding: 11px;
 			border-radius: 10px;
-			box-shadow: #121214ad 0 5px 12px 0px;
+			box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
 			animation: .05s ease-in-out 0s 1 tooltipHover;
 			z-index: 5;
 		}
@@ -5503,7 +5649,7 @@ center > form[method="post"]:has(#reclaim) {
 			font-weight: lighter;
 			padding: 11px;
 			border-radius: 10px;
-			box-shadow: #121214ad 0 5px 12px 0px;
+			box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
 			animation: .05s ease-in-out 0s 1 tooltipHover;
 			z-index: 100;
 
@@ -5948,7 +6094,7 @@ center{
 		position: relative;
 		background-color: var(--discord-mid);
 		border: 1px solid var(--discord-border);
-		color: #fbfbfb;
+		color: var(--discord-white);
 		font-weight: bold;
 		height: 60px;
 		border-radius: 6px;
@@ -6587,7 +6733,7 @@ span.s-chat-message_content>a:hover {
 	position: relative;
 	background-color: var(--discord-light);
 	border: 1px solid var(--discord-border);
-	color: #fbfbfb;
+	color: var(--discord-white);
 	font-weight: bold;
 	height: 40px;
 	border-radius: 4px;
