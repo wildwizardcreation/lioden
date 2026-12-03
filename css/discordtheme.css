@@ -261,6 +261,7 @@ https://emoji.gg/user/bet.official
 	--shop-icon: url("https://cdn3.emoji.gg/emojis/7182-shop-w.png");
 	--asterisk-icon: url("https://cdn3.emoji.gg/emojis/5093-moderation.png");
 	--gift-icon: url("https://cdn3.emoji.gg/emojis/8630-gift.png");
+	--gift-animation-icon: url("https://cdn3.emoji.gg/emojis/3445-gift-animation.gif");
 	--insights-icon: url("https://cdn3.emoji.gg/emojis/9587-insights.png");
 	--log-icon: url("https://cdn3.emoji.gg/emojis/6137-auditlog-mobile.png");
 	--activity-icon: url("https://cdn3.emoji.gg/emojis/5636-activity.png");
@@ -635,23 +636,23 @@ a.s-chat__username,
 .commentText>.text-muted,
 #player {
 
-	img[src^="//static.lioden.com/images/layout/donator.png"] {
+	img[src$="//static.lioden.com/images/layout/donator.png"] {
 		content: var(--vip-badge) !important;
 	}
 
-	img[src^="//static.lioden.com/images/PawMod.png"] {
+	img[src$="//static.lioden.com/images/PawMod.png"] {
 		content: var(--mod-badge) !important;
 	}
 
-	img[src^="//static.lioden.com/images/PawAdmin.png"] {
+	img[src$="//static.lioden.com/images/PawAdmin.png"] {
 		content: var(--admin-badge) !important;
 	}
 
-	img[src^="//static.lioden.com/images/PawArtist.png"] {
+	img[src$="//static.lioden.com/images/PawArtist.png"] {
 		content: var(--artist-badge) !important;
 	}
 	
-	img[src^="//static.lioden.com/images/layout/icon_new.png"] {
+	img[src$="//static.lioden.com/images/layout/icon_new.png"] {
 		content: var(--new-member-badge) !important;
 	}
 }
@@ -703,6 +704,8 @@ body {
 .breadcrumb {
 	order: -998;
 }
+
+
 
 
 
@@ -841,6 +844,19 @@ div.pinned-message {
 	img {
 		max-width: 100%;
 	}
+
+	p {
+		font-size: 14px;
+	}
+
+	.small {
+		font-size: small;
+		color: var(--discord-darkest-white);
+	}
+
+	p, h1, h2, h3, h4, h5 {
+		margin-bottom: 10px;
+	}
 }
 
 
@@ -852,8 +868,8 @@ div.pinned-message {
 	display: block;
 	width: 40px;
 	height: 40px;
-	left: 15px;
-	top: 15px;
+	left: 16px;
+	top: 16px;
 	background-size: cover;
 	background-position: var(--player-pfp-position);
 }
@@ -873,11 +889,11 @@ div.pinned-message {
 	&::before {
 		content: var(--player-name);
 		display: block;
-		font-size: 15px;
+		font-size: 16px;
 		color: #efefef;
 		font-weight: bold;
-		margin-top: -3px;
-		margin-bottom: 5px;
+		margin-top: -2px;
+		margin-bottom: 6px;
 	}
 }
 
@@ -1150,7 +1166,214 @@ input.alert-checkbox {
 }
 
 /* events */
-/* mostly may stuff atm! always expanding the list of potential links! */
+
+/* event-specific widgets and interactions and stufffff */
+
+center > div.feature {
+	order: -2;
+	background-color: var(--discord-light);
+	border: 1px solid var(--discord-border);
+	padding: 12px;
+}
+
+center>.alert:nth-of-type(1):has(+ .feature) {
+	color: blue !important;
+	order: -2;
+	display: inline-flex !important;
+}
+
+/* gifting!! */
+
+center:has(table form#frmGifting) {
+	--large-padding: 32px;
+	--small-padding: 16px;
+}
+
+.custom-table-bg {
+	display: none;
+
+	
+}
+
+center:has(table form#frmGifting) .custom-table-bg {
+	order: -1;
+	display: block;
+	width: 100%;
+	padding: var(--large-padding);
+	background: var(--discord-light);
+    border: 1px solid var(--discord-border);
+	border-top: none;
+	border-radius: 0 0 6px 6px;
+	margin-top: -16px;
+}
+
+center:has(table form#frmGifting) .custom-wishlist{
+	display: flex;
+	/* margin: 32px; */
+
+	border: 1px solid var(--discord-border);
+	border-top: none;
+	border-radius: 0 0 6px 6px;
+	background: var(--discord-lighter);
+	width: 100%;
+	padding: var(--small-padding);
+	position: relative;
+
+	.wish-item {
+		aspect-ratio: 1 / 1;
+		width: calc(100% / 5);
+		height: auto;
+		border: 1px solid var(--discord-border);
+		border-radius: 6px;
+		background: var(--discord-light);
+		margin: 4px;
+		padding: var(--small-padding);
+		transform: scale(1);
+		transition: transform .1s ease-in-out;
+		will-change: transform;
+		z-index: 105;
+	}
+
+	.wish-item a {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.wish-item:hover {
+		transform: scale(1.04);
+	}
+
+}
+
+
+center table.table:has(form#frmGifting) {
+	color: var(--discord-white);
+	order: -2;
+	margin: 0px;
+	background: var(--discord-light);
+	border: 1px solid var(--discord-border);
+
+	br {
+		display: none;
+	}
+
+	i, a {
+		order: -1;
+		position: absolute;
+		/* height: 1em; */
+		display: block;
+		/* z-index: 5; */
+
+		margin: 0 calc(32px);
+		margin-bottom: -38px;
+		border-bottom: none !important;
+		border-radius: 6px 6px 0 0;
+		
+		padding: var(--small-padding);
+
+	}
+
+	table, tr, tbody, td {
+		display: block;
+	}
+
+	i {
+        width: -webkit-fill-available;
+        width: stretch;
+        background: var(--discord-lighter);
+		font-style: normal;
+		/* position: absolute; */
+		text-indent: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 100;
+   	 	border: 1px solid var(--discord-border);
+
+		&::before {
+			content: var(--player-name);
+			display: inline-block;
+			font-size: medium;
+			font-weight: bold;
+		}
+
+		&::after {
+			content: "'s Wishlist";
+			display: inline-block;
+			font-size: medium;
+			font-weight: bold;
+		}
+    }
+
+	a {
+		bottom: 0;
+		right: 0;
+		z-index: 101;
+
+		&::before {
+			display: inline-block;
+			content: "View All";
+			font-size: small;
+			font-weight: normal;
+		}
+	}
+
+	a:hover::before {
+		text-decoration: underline !important;
+	}
+
+	table {
+		background-color: transparent;
+	}
+
+	td.top {
+		border-radius: 6px 6px 0 0;
+		font-size: 0;
+		display: flex;
+		&::before {
+			content: " ";
+			background-image: var(--gift-icon);
+			background-position: center;
+			background-size: cover;
+			display: block;
+			width: 22px;
+			height: 22px;
+		}
+		&::after {
+			display: block;
+			font-size: medium;
+			content: "Send a Gift";
+		}
+	}
+
+	tbody {
+		display: flex;
+		flex-direction: column;
+	}
+
+	td.right {
+		display: flex;
+		position: relative;
+		/* flex-direction: row; */
+		flex-wrap: wrap;
+		justify-content: space-between;
+		padding: 32px;
+		/* padding-bottom: 0px; */
+		font-size: 0px;
+		column-gap: 12px;
+	}
+
+	form {
+		order: -2;
+		flex: 0 0 calc(50% - 6px);
+		border: 1px solid var(--discord-border);
+		border-radius: 6px;
+		font-size: initial;
+		background: var(--discord-lighter);
+	}
+
+}
+
+
 
 .container.main:has(
 	#pageContainer>.alert>a[href*="may_challenges"],
@@ -1178,6 +1401,7 @@ input.alert-checkbox {
 		}
 	}
 }
+
 
 
 /* rollover alert */
@@ -1396,12 +1620,12 @@ input.alert-checkbox {
 /* info sidebar */
 .sidebar {
 	background-color: #1a1a1e;
-	color: #6f6f77;
+	color: var(--discord-darkest-white);
 	display: flex !important;
 	flex-direction: column;
 
 	h3 {
-		color: #6f6f77;
+		color: var(--discord-darkest-white);
 		font-size: 12px;
 		margin-left: 5px;
 		margin-bottom: 5px;
@@ -1447,7 +1671,7 @@ input.alert-checkbox {
 		flex-direction: row;
 		flex-wrap: nowrap;
 		align-items: center;
-		color: #6f6f77;
+		color: var(--discord-darkest-white);
 		padding: 5px 10px;
 		background-color: var(--discord-light);
 		border: 1px solid var(--discord-border);
@@ -4623,7 +4847,7 @@ if no: replace with fake friend button + move message button */
     box-sizing: border-box;
     max-width: 181px;
     min-width: 42px;
-/*     overflow: visible; */
+	z-index: 999;
     padding: 8px 12px;
 	font-size: small;
 	top: 0px;
