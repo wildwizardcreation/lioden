@@ -747,11 +747,15 @@ body {
 
 /* emojis */
 #fraProfileContent span {
-	display: inline-block;
-	vertical-align: bottom;
-	height: 20px;
-	margin: 0px 3px;
-	aspect-ratio: 1;
+	
+	&.three, &.pat, &.blush, &.ha {
+		display: inline-block;
+		vertical-align: bottom;
+		height: 20px;
+		font-size: inherit;
+		margin: 0px 3px;
+		aspect-ratio: 1;
+	}
 	
 	&.three {
 		content: url(https://static.lioden.com/images/emotes/3.png);
@@ -763,6 +767,10 @@ body {
 
 	&.blush {
 		content: url(https://static.lioden.com/images/emotes/blush.png);
+	}
+
+	&.ha {
+		content: url(https://static.lioden.com/images/emotes/ha.png);
 	}
 }
 
@@ -850,11 +858,12 @@ div.pinned-message {
 	}
 
 	.small {
+		display: inline-block;
 		font-size: small;
 		color: var(--discord-darkest-white);
 	}
 
-	p, h1, h2, h3, h4, h5 {
+	p, h1, h2, h3, h4, h5, span.small {
 		margin-bottom: 10px;
 	}
 }
@@ -1174,6 +1183,33 @@ center > div.feature {
 	background-color: var(--discord-light);
 	border: 1px solid var(--discord-border);
 	padding: 12px;
+}
+
+center div.feature:has(input[name="buildsnuhlion"]) {
+	width: 280px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+    justify-content: center;
+	position: fixed;
+	bottom: 70px;
+	left: 10px;
+
+	z-index: 999;
+
+
+	&::before {
+		display: block;
+		content: " ";
+		width: 220px;
+		height: 220px;
+		margin: 16px;
+		background-image: url(https://cdn3.emoji.gg/emojis/161670-snowsgiving-snowman.png);
+		background-size: contain;
+		background-repeat: no-repeat;
+		background-position: center;
+	}
+
 }
 
 center>.alert:nth-of-type(1):has(+ .feature) {
