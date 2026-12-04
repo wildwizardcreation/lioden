@@ -1366,8 +1366,35 @@ input.alert-checkbox {
 
 /* event-specific widgets and interactions and stufffff */
 
+@media (max-width: 1500px) {
+	center table.table:has(form#frmGifting), .custom-table-bg {
+		width: 100% !important;
+		max-width: 100% !important;
+		--gifting-width: 100%;
+	}
+
+	div.feature:has(input[name="buildsnuhlion"]) {
+		position: fixed;
+		bottom: 70px;
+		left: 10px;
+	}
+}
+
+center:has(table form#frmGifting) {
+	--gifting-width: 70%;
+	--feature-width: calc(30% - 15px);
+
+	> div.feature {
+		max-width: var(--feature-width);
+		width: 100%;
+		margin-left: 15px;
+	}
+
+}
+
+
 center > div.feature {
-	order: -2;
+	order: -1;
 	background-color: var(--discord-light);
 	border: 1px solid var(--discord-border);
 	padding: 12px;
@@ -1379,9 +1406,9 @@ center div.feature:has(input[name="buildsnuhlion"]) {
 	flex-direction: column;
 	align-items: center;
     justify-content: center;
-	position: fixed;
+	/* position: fixed;
 	bottom: 70px;
-	left: 10px;
+	left: 10px; */
 
 	z-index: 999;
 
@@ -1421,8 +1448,8 @@ center:has(table form#frmGifting) {
 
 center:has(table form#frmGifting) .custom-table-bg {
 	order: -1;
+	max-width: var(--gifting-width);
 	display: block;
-	width: 100%;
 	padding: var(--large-padding);
 	background: var(--discord-light);
     border: 1px solid var(--discord-border);
@@ -1432,21 +1459,21 @@ center:has(table form#frmGifting) .custom-table-bg {
 }
 
 center:has(table form#frmGifting) .custom-wishlist{
-	display: flex;
-	/* margin: 32px; */
 
+	display: flex;
+	width: 100%;
 	border: 1px solid var(--discord-border);
 	border-top: none;
 	border-radius: 0 0 6px 6px;
 	background: var(--discord-lighter);
-	width: 100%;
 	padding: var(--small-padding);
 	position: relative;
 
 	.wish-item {
-		aspect-ratio: 1 / 1;
+		display: block;
 		width: calc(100% / 5);
 		height: auto;
+		aspect-ratio: 1 / 1;
 		border: 1px solid var(--discord-border);
 		border-radius: 6px;
 		background: var(--discord-light);
@@ -1458,19 +1485,116 @@ center:has(table form#frmGifting) .custom-wishlist{
 		z-index: 105;
 	}
 
-	.wish-item a {
-		display: flex;
-		flex-direction: column;
+	.wish-item p {
+		display: none;
 	}
 
 	.wish-item:hover {
 		transform: scale(1.04);
 	}
 
+	.wish-item img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1 / 1;
+	}
+
+}
+
+center form#frmGifting {
+
+	tbody:has(input[type="checkbox"]:checked) {
+		button[type="submit"]::after {
+			content: "(Anonymous)";
+		}
+	}
+
+	input[type="checkbox"] {
+		appearance: unset;
+		display: inline-block;
+		height: 16px;
+		width: auto;
+		aspect-ratio: 1 / 1;
+		background-color: var(--discord-dark);
+		border-radius: 4px;
+
+		&:hover, &:focus {
+			outline: 0;
+			cursor: pointer;
+		}
+
+		&:checked {
+			background-color: var(--discord-blurple);
+			background-image: url(https://cdn3.emoji.gg/emojis/4847-blurple-check.png);
+			background-size: contain;
+		}
+	}
+
+	tr:has(input[name="anonymous"]) {
+		order: 1;
+		display: flex !important;
+		flex-direction: row-reverse;
+	}
+
+	tr:has(input[value="gift"]) {
+		order: 1;
+	}
+
+	td:has(+ td>input[type="text"]) {
+		display: none;
+	}
+
+
+	tbody {
+		display: flex;
+		align-items: center;
+        flex-direction: column;
+        align-content: center;
+        justify-content: center;
+	}
+
+	td:has(input[name="sb"], input[name="gb"]) {
+
+		display: flex !important;
+        flex-direction: row;
+        align-items: center;
+        align-content: center;
+        justify-content: center;
+
+
+		&::before {
+			display: inline-block;
+			content: " ";
+			background-image: url(https://cdn3.emoji.gg/emojis/3280-text.png);
+            background-repeat: no-repeat;
+            background-size: 100%;
+            background-position: center center;
+            min-height: 23px;
+            min-width: 20px;
+            margin-right: 10px;
+		}
+	}
+
+	td:has(input[name="sb"]) {
+
+		&::before {
+			background-image: url(https://static.lioden.com/img/layout/icon-beetle-silver.png);
+		}
+
+	}
+
+	td:has(input[name="gb"]) {
+
+		&::before {
+			background-image: url(https://static.lioden.com/img/layout/icon-beetle-gold.png);
+		}
+
+	}
 }
 
 
 center table.table:has(form#frmGifting) {
+	max-width: var(--gifting-width);
 	color: var(--discord-white);
 	order: -2;
 	margin: 0px;
