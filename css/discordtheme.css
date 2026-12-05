@@ -59,11 +59,9 @@ https://emoji.gg/user/bet.official
 /* ------------------- TO DO ------------------- */
 /* ------------------- semi-urgent dev stuff ------------------- */
 /* - fix submale stuff. 1 submale has square corners and im unsure what happens with 0 lol */
-/* - fix branch link to make it consistent with the other hover icon links */
 /* - fix lions (mutations) for if there's 0 lions (no link, selector breaks) */
 /* - beta and bug test alerts and alert functions */
 /* - "old den" layout cross compatibility */
-/* - fix feed all play all getting weird on some screensizes */
 /* - fix sidebar layout on smaller screen sizes */
 /* - figure out what to do with the typical den html ~ */
 /* | -> make the 'pinned messages' layout togglable via existence of the .pinned-check element*/
@@ -116,7 +114,7 @@ https://emoji.gg/user/bet.official
 	--player-header: url("https://i.pinimg.com/1200x/5d/81/1b/5d811bacb86ae786f4803bd81cdacdc8.jpg");
 	--player-pfp: url("https://64.media.tumblr.com/f720506dbf88ed989fb14a90f887f2da/d55ba5e560b5fe3d-53/s500x750/afc4029a87e01ebf73ff6350fbdccdaf3f221959.gifv");
 	--player-pfp-position: 25%;
-	--player-avatar-decor: url("https://discord-decoration.art/decorations/starlight_whales.png");
+	--player-avatar-decor: url("https://discord-decoration.art/decorations/santa_cat_ears.png");
 
 
 	/* lion "profile" colors, info, and images */
@@ -261,7 +259,6 @@ https://emoji.gg/user/bet.official
 	--shop-icon: url("https://cdn3.emoji.gg/emojis/7182-shop-w.png");
 	--asterisk-icon: url("https://cdn3.emoji.gg/emojis/5093-moderation.png");
 	--gift-icon: url("https://cdn3.emoji.gg/emojis/8630-gift.png");
-	--gift-animation-icon: url("https://cdn3.emoji.gg/emojis/3445-gift-animation.gif");
 	--insights-icon: url("https://cdn3.emoji.gg/emojis/9587-insights.png");
 	--log-icon: url("https://cdn3.emoji.gg/emojis/6137-auditlog-mobile.png");
 	--activity-icon: url("https://cdn3.emoji.gg/emojis/5636-activity.png");
@@ -271,6 +268,13 @@ https://emoji.gg/user/bet.official
 	--moderation-icon: url("https://cdn3.emoji.gg/emojis/4524-moderation-mobile.png");
 	--rocket-icon: url("https://cdn3.emoji.gg/emojis/2619-activities.png");
 	--info-icon: url("https://cdn3.emoji.gg/emojis/4260-info.png");
+
+	--stickers-animated-icon: url(https://cdn3.emoji.gg/emojis/67314-sticker-animation.gif);
+	--applications-animated-icon: url(https://cdn3.emoji.gg/emojis/48038-applications-gray.gif);
+	--gif-animated-icon: url(https://cdn3.emoji.gg/emojis/61493-gif-animation.gif);
+	--applications-animated-icon: url(https://cdn3.emoji.gg/emojis/48038-applications-gray.gif);
+	--gift-animation-icon: url("https://cdn3.emoji.gg/emojis/3445-gift-animation.gif");
+
 
 	/* default misc icons */
 	--paws-icon: url("https://cdn3.emoji.gg/emojis/8224-purple-paw-prints.png");
@@ -834,7 +838,7 @@ div.pinned-box {
 	scrollbar-width: thin;
 	scrollbar-gutter: stable;
 	margin-top: 5px;
-	order: -2;
+	order: -10;
 	width: 100%;
 }
 
@@ -1094,7 +1098,7 @@ center:has(#player a[href*="compose"]) {
 
 .pinned-message::after {
 	background-image: var(--player-avatar-decor);
-	transform: scale(1.2);
+	transform: scale(1.26);
 }
 	
 /* fake username */
@@ -1250,7 +1254,7 @@ input.alert-checkbox {
 	position: relative;
 	display: none;
 	z-index: auto;
-	order: -10;
+	order: -15;
 	width: 100%;
 	min-height: 46px;
 	background-color: var(--discord-mid);
@@ -1322,433 +1326,6 @@ input.alert-checkbox {
 	}
 }
 
-/* fake sidebar notifs */
-
-/* news */
-.container.main:has(#pageContainer >.alert-success>img[src$="iconnews.png"]) {
-
-	.navbar-nav>li>a[href="/news.php"]{
-		color: var(--discord-white);
-
-		&::after {
-			display: inline;
-			content: " ";
-			background: var(--discord-white);
-			width: 12px;
-			height: 12px;
-			border-radius: 500px;
-			position: absolute;
-			left: -18px;
-		}
-	}
-}
-
-/* forums and chatter */
-.container.main:has(#pageContainer >.alert>a[href*="forum"]) {
-
-	.navbar-nav>li>a[href="/boards.php"]{
-		color: var(--discord-white);
-
-		&::after {
-			display: inline;
-			content: " ";
-			background: var(--discord-white);
-			width: 12px;
-			height: 12px;
-			border-radius: 500px;
-			position: absolute;
-			left: -18px;
-		}
-	}
-}
-
-/* events */
-
-/* event-specific widgets and interactions and stufffff */
-
-@media (max-width: 1500px) {
-	center table.table:has(form#frmGifting), .custom-table-bg {
-		width: 100% !important;
-		max-width: 100% !important;
-		--gifting-width: 100%;
-	}
-
-	div.feature:has(input[name="buildsnuhlion"]) {
-		position: fixed;
-		bottom: 70px;
-		left: 10px;
-	}
-}
-
-center:has(table form#frmGifting) {
-	--gifting-width: 70%;
-	--feature-width: calc(30% - 15px);
-
-	> div.feature {
-		max-width: var(--feature-width);
-		width: 100%;
-		margin-left: 15px;
-	}
-
-}
-
-
-center > div.feature {
-	order: -1;
-	background-color: var(--discord-light);
-	border: 1px solid var(--discord-border);
-	padding: 12px;
-}
-
-center div.feature:has(input[name="buildsnuhlion"]) {
-	width: 280px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-    justify-content: center;
-	/* position: fixed;
-	bottom: 70px;
-	left: 10px; */
-
-	z-index: 999;
-
-
-	&::before {
-		display: block;
-		content: " ";
-		width: 220px;
-		height: 220px;
-		margin: 16px;
-		background-image: url(https://cdn3.emoji.gg/emojis/161670-snowsgiving-snowman.png);
-		background-size: contain;
-		background-repeat: no-repeat;
-		background-position: center;
-	}
-
-}
-
-center>.alert:nth-of-type(1):has(+ .feature) {
-	color: blue !important;
-	order: -2;
-	display: inline-flex !important;
-}
-
-/* gifting!! */
-
-center:has(table form#frmGifting) {
-	--large-padding: 32px;
-	--small-padding: 16px;
-}
-
-.custom-table-bg {
-	display: none;
-
-	
-}
-
-center:has(table form#frmGifting) .custom-table-bg {
-	order: -1;
-	max-width: var(--gifting-width);
-	display: block;
-	padding: var(--large-padding);
-	background: var(--discord-light);
-    border: 1px solid var(--discord-border);
-	border-top: none;
-	border-radius: 0 0 6px 6px;
-	margin-top: -16px;
-}
-
-center:has(table form#frmGifting) .custom-wishlist{
-
-	display: flex;
-	width: 100%;
-	border: 1px solid var(--discord-border);
-	border-top: none;
-	border-radius: 0 0 6px 6px;
-	background: var(--discord-lighter);
-	padding: var(--small-padding);
-	position: relative;
-
-	.wish-item {
-		display: block;
-		width: calc(100% / 5);
-		height: auto;
-		aspect-ratio: 1 / 1;
-		border: 1px solid var(--discord-border);
-		border-radius: 6px;
-		background: var(--discord-light);
-		margin: 4px;
-		padding: var(--small-padding);
-		transform: scale(1);
-		transition: transform .1s ease-in-out;
-		will-change: transform;
-		z-index: 105;
-	}
-
-	.wish-item p {
-		display: none;
-	}
-
-	.wish-item:hover {
-		transform: scale(1.04);
-	}
-
-	.wish-item img {
-		width: 100%;
-		height: auto;
-		aspect-ratio: 1 / 1;
-	}
-
-}
-
-center form#frmGifting {
-
-	tbody:has(input[type="checkbox"]:checked) {
-		button[type="submit"]::after {
-			content: "(Anonymous)";
-		}
-	}
-
-	input[type="checkbox"] {
-		appearance: unset;
-		display: inline-block;
-		height: 16px;
-		width: auto;
-		aspect-ratio: 1 / 1;
-		background-color: var(--discord-dark);
-		border-radius: 4px;
-
-		&:hover, &:focus {
-			outline: 0;
-			cursor: pointer;
-		}
-
-		&:checked {
-			background-color: var(--discord-blurple);
-			background-image: url(https://cdn3.emoji.gg/emojis/4847-blurple-check.png);
-			background-size: contain;
-		}
-	}
-
-	tr:has(input[name="anonymous"]) {
-		order: 1;
-		display: flex !important;
-		flex-direction: row-reverse;
-	}
-
-	tr:has(input[value="gift"]) {
-		order: 1;
-	}
-
-	td:has(+ td>input[type="text"]) {
-		display: none;
-	}
-
-
-	tbody {
-		display: flex;
-		align-items: center;
-        flex-direction: column;
-        align-content: center;
-        justify-content: center;
-	}
-
-	td:has(input[name="sb"], input[name="gb"]) {
-
-		display: flex !important;
-        flex-direction: row;
-        align-items: center;
-        align-content: center;
-        justify-content: center;
-
-
-		&::before {
-			display: inline-block;
-			content: " ";
-			background-image: url(https://cdn3.emoji.gg/emojis/3280-text.png);
-            background-repeat: no-repeat;
-            background-size: 100%;
-            background-position: center center;
-            min-height: 23px;
-            min-width: 20px;
-            margin-right: 10px;
-		}
-	}
-
-	td:has(input[name="sb"]) {
-
-		&::before {
-			background-image: url(https://static.lioden.com/img/layout/icon-beetle-silver.png);
-		}
-
-	}
-
-	td:has(input[name="gb"]) {
-
-		&::before {
-			background-image: url(https://static.lioden.com/img/layout/icon-beetle-gold.png);
-		}
-
-	}
-}
-
-
-center table.table:has(form#frmGifting) {
-	max-width: var(--gifting-width);
-	color: var(--discord-white);
-	order: -2;
-	margin: 0px;
-	background: var(--discord-light);
-	border: 1px solid var(--discord-border);
-
-	br {
-		display: none;
-	}
-
-	i, a {
-		order: -1;
-		position: absolute;
-		/* height: 1em; */
-		display: block;
-		/* z-index: 5; */
-
-		margin: 0 calc(32px);
-		margin-bottom: -38px;
-		border-bottom: none !important;
-		border-radius: 6px 6px 0 0;
-		
-		padding: var(--small-padding);
-
-	}
-
-	table, tr, tbody, td {
-		display: block;
-	}
-
-	i {
-        width: -webkit-fill-available;
-        width: stretch;
-        background: var(--discord-lighter);
-		font-style: normal;
-		/* position: absolute; */
-		text-indent: 0;
-		bottom: 0;
-		left: 0;
-		z-index: 100;
-   	 	border: 1px solid var(--discord-border);
-
-		&::before {
-			content: var(--player-name);
-			display: inline-block;
-			font-size: medium;
-			font-weight: bold;
-		}
-
-		&::after {
-			content: "'s Wishlist";
-			display: inline-block;
-			font-size: medium;
-			font-weight: bold;
-		}
-    }
-
-	a {
-		bottom: 0;
-		right: 0;
-		z-index: 101;
-
-		&::before {
-			display: inline-block;
-			content: "View All";
-			font-size: small;
-			font-weight: normal;
-		}
-	}
-
-	a:hover::before {
-		text-decoration: underline !important;
-	}
-
-	table {
-		background-color: transparent;
-	}
-
-	td.top {
-		border-radius: 6px 6px 0 0;
-		font-size: 0;
-		display: flex;
-		&::before {
-			content: " ";
-			background-image: var(--gift-icon);
-			background-position: center;
-			background-size: cover;
-			display: block;
-			width: 22px;
-			height: 22px;
-		}
-		&::after {
-			display: block;
-			font-size: medium;
-			content: "Send a Gift";
-		}
-	}
-
-	tbody {
-		display: flex;
-		flex-direction: column;
-	}
-
-	td.right {
-		display: flex;
-		position: relative;
-		/* flex-direction: row; */
-		flex-wrap: wrap;
-		justify-content: space-between;
-		padding: 32px;
-		/* padding-bottom: 0px; */
-		font-size: 0px;
-		column-gap: 12px;
-	}
-
-	form {
-		order: -2;
-		flex: 0 0 calc(50% - 6px);
-		border: 1px solid var(--discord-border);
-		border-radius: 6px;
-		font-size: initial;
-		background: var(--discord-lighter);
-	}
-
-}
-
-
-
-.container.main:has(
-	#pageContainer>.alert>a[href*="may_challenges"],
-	#pageContainer>.alert>a[href*="events"],
-	#pageContainer>.alert>a[href*="brotherhood"]
-
-	) {
-
-	
-	.navbar-nav>li:has(>a[href="/event.php"]){
-		a {
-			color: var(--discord-white);
-		}
-
-		&::before {
-			display: inline;
-			content: " ";
-			background: var(--discord-white);
-			width: 12px;
-			height: 12px;
-			border-radius: 500px;
-			position: absolute;
-			left: -18px;
-			top: 12px; 
-		}
-	}
-}
 
 
 
@@ -1798,6 +1375,738 @@ center table.table:has(form#frmGifting) {
 
 }
 
+/* fake sidebar notifs */
+
+/* news */
+.container.main:has(#pageContainer >.alert-success>img[src$="iconnews.png"]) {
+
+	.navbar-nav>li>a[href="/news.php"]{
+		color: var(--discord-white);
+
+		&::after {
+			display: inline;
+			content: " ";
+			background: var(--discord-white);
+			width: 12px;
+			height: 12px;
+			border-radius: 500px;
+			position: absolute;
+			left: -18px;
+		}
+	}
+}
+
+/* forums and chatter */
+.container.main:has(#pageContainer >.alert>a[href*="forum"]) {
+
+	.navbar-nav>li>a[href="/boards.php"]{
+		color: var(--discord-white);
+
+		&::after {
+			display: inline;
+			content: " ";
+			background: var(--discord-white);
+			width: 12px;
+			height: 12px;
+			border-radius: 500px;
+			position: absolute;
+			left: -18px;
+		}
+	}
+}
+
+/* events */
+
+/* event-specific widgets and interactions and stufffff */
+
+center>.alert:nth-of-type(1):has(+ .feature) {
+	color: blue !important;
+	order: -3;
+	display: inline-flex !important;
+	max-width: var(--feature-width);
+	margin: 0;
+}
+
+
+center > div.feature {
+	order: -3;
+	background-color: var(--discord-light);
+	border: 1px solid var(--discord-border);
+	padding: 12px;
+}
+
+/* ----------- Events: December ------------- */
+
+
+
+/* features (warm and clean, snuhlion building, etc) */
+
+center:has(form#frmGifting), 
+#fraProfileContent ~ table.table[width="500"]:not(#about, #player, table.table ~ table.table, :has(form#frmGifting)) {
+
+	> div.feature {
+		max-width: var(--feature-width);
+		width: 100%;
+		height: 100%;
+		margin: 0 0 -20% 15px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		z-index: 1;
+	}
+
+}
+
+
+center:has(#fraProfileContent ~ table.table[width="500"]:not(#about, #player, table.table ~ table.table)) {
+	--feature-sticker: url(https://cdn3.emoji.gg/emojis/370241-snowsgiving-comfy.png);
+}
+
+center div.feature:has(input[name="buildsnuhlion"]),
+center:has(form#frmGifting) > div.feature,
+center:has(#fraProfileContent ~ table.table[width="500"]:not(#about, #player, table.table ~ table.table)) > div.feature {
+
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	margin: 10px 0px 10px 5px;
+	font-size: large;
+	width: calc(50% - 5px);
+	/* max-height: 245px; */
+
+	&::before {
+		--feature-sticker-size: 220px;
+		content: "";
+		display: block;
+		width: var(--feature-sticker-size);
+		height: var(--feature-sticker-size);
+		margin: 16px;
+		background: var(--feature-sticker) center / contain no-repeat;
+	}
+}
+
+/* build snuhlion */
+center div.feature:has(input[name="buildsnuhlion"]) {
+	--feature-sticker: url(https://cdn3.emoji.gg/emojis/161670-snowsgiving-snowman.png);
+	width: 280px;
+}
+
+
+center div.feature:has(img[src*="/snuhlions/"]) {
+	font-size: medium;
+	display: block !important;
+
+	img {
+		max-width: 100%;
+		order: -1;
+	}
+
+	a {
+		display: inline;
+		font-size: medium;
+	}
+
+	/* &::before {
+		content: "Made by ";
+		pointer-events: none;
+		display: inline;
+		font-size: medium;
+	}
+
+	&::after {
+		content: ". What a horrible travesty.";
+		pointer-events: none;
+		display: inline;
+		font-size: medium;
+	} */
+
+
+	&::before {
+		display: none !important;
+	}
+}
+
+/* wide screens: interactions sit beside the gift box, lined up with its top */
+@media (min-width: 1501px) {
+	#pageContainer > center:has(form#frmGifting) {
+		> div.feature.auto.center {
+			align-self: flex-start;
+			margin: 0;
+		}
+
+		> .alert:has(+ div.feature) {
+			anchor-name: --snuh-alert;
+			align-self: flex-start;
+			width: var(--feature-width);
+			margin: 0;
+		}
+
+		> .alert + div.feature.auto.center {
+			position: absolute;
+			position-anchor: --snuh-alert;
+			top: calc(anchor(bottom) + 10px);
+			bottom: auto;
+			left: anchor(left);
+			width: anchor-size(width);
+			height: auto;
+		}
+	}
+}
+
+/* gifting! */
+
+/* probably a little overkill but!! not my fault the devs wont give these things classes!!! >:[ */
+
+/* owner pov (refer link)
+center:has(#player :is(a[href*="refer"])) */
+
+/* visitor pov (compose link)
+center:has(#player :is(a[href*="compose"]))   */
+
+#fraProfileContent ~ table.table[width="500"]:not(#about, #player, table.table ~ table.table, :has(form#frmGifting)) {
+	
+	margin: 10px 5px 10px 0;
+	order: -4;
+	width: calc(50% - 5px);
+	height: stretch;
+	text-align: center;
+
+	tbody {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+	}
+
+	tr, td {
+		display: block;
+		width: 100%;
+	}
+
+	tr:nth-child(2) {
+		padding: 20px;
+		height: stretch;
+		display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+	}
+
+	td.right {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 16px;
+		font-size: large;
+		/* height: 100%; */
+
+		&::after, &::before {
+			order: 1;
+		}
+
+		&::before {
+			content: " ";
+			/* position: absolute; */
+			left: 0; right: 0; bottom: 0;
+			height: 100px;
+			width: 100%;
+			pointer-events: none;
+			background:
+				url(https://cdn3.emoji.gg/emojis/5411-snowsgiving22-phibiscarf2.gif) left  bottom / 100px 100px no-repeat,
+				url(https://cdn3.emoji.gg/emojis/9176-snowsgiving22-phibiscarf1.gif) right bottom / 100px 100px no-repeat;
+		}
+
+		&::after {
+			content: " ";
+			position: absolute;
+			left: 100px; right: 100px; bottom: 0;
+			height: 100px;
+			width: calc(100% - 200px);
+			/* margin: 0 100px; */
+			pointer-events: none;
+			background: url(https://cdn3.emoji.gg/emojis/5411-snowsgiving22-phibiscarf-mid.gif) left bottom / 100px 100px;
+			background-repeat: round no-repeat;
+		}
+	}
+}
+
+
+center:has(form#frmGifting) {
+	--large-padding: 32px;
+	--small-padding: 16px;
+	--feature-width: calc(380px);
+	--gifting-width: calc(100% - var(--feature-width) - 15px);
+	--feature-sticker: url(https://cdn3.emoji.gg/emojis/370241-snowsgiving-comfy.png);
+
+	tbody:has(input[type="checkbox"]:checked) button[type="submit"]::after {
+		content: "(Anonymous)";
+	}
+
+	input[value="gift"] + button {
+		font-size: 0;
+
+		&::before {
+			content: "Gift! "
+		}
+	}
+
+	input[value="poop"] + div button {
+		font-size: 0;
+
+		&::before {
+			content: "Poop! "
+		}
+	}
+
+	button[type="submit"]::before,
+	button[type="submit"]::after {
+		font-size: 12px;
+	}
+
+	div.feature:has(input[name="buildsnuhlion"]) {
+		order: -3;
+		width: 280px;
+	}
+
+	.custom-table-bg {
+		order: -3;
+		max-width: var(--gifting-width);
+		width: 100%;
+		display: block;
+		padding: var(--large-padding);
+		background: var(--discord-light);
+		border: 1px solid var(--discord-border);
+		border-top: none;
+		border-radius: 0 0 6px 6px;
+		margin-top: 0;
+	}
+
+	.custom-wishlist {
+		display: flex;
+		width: 100%;
+		border: 1px solid var(--discord-border);
+		border-top: none;
+		border-radius: 0 0 6px 6px;
+		background: var(--discord-lighter);
+		padding: var(--small-padding);
+		position: relative;
+
+		.wish-item {
+			display: block;
+			width: calc(100% / 5);
+			height: auto;
+			aspect-ratio: 1 / 1;
+			border: 1px solid var(--discord-border);
+			border-radius: 6px;
+			background: var(--discord-light);
+			margin: 4px;
+			padding: var(--small-padding);
+			transform: scale(1);
+			transition: transform .1s ease-in-out;
+			will-change: transform;
+			z-index: 105;
+
+			&:hover {
+				transform: scale(1.04);
+			}
+
+			p {
+				display: none;
+			}
+
+			img {
+				width: 100%;
+				height: auto;
+				aspect-ratio: 1 / 1;
+			}
+		}
+	}
+}
+
+.custom-table-bg {
+	display: none;
+}
+
+/* both */
+form#frmGifting, form#frmGifting ~ form {
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+
+	&::before {
+		order: -5;
+		font-size: larger;
+		font-style: italic;
+		font-weight: bold;
+	}
+}
+
+/* poop form */
+form#frmGifting ~ form {
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	/* justify-content: center; */
+
+	&::before {
+		content: "Poop";
+	}
+
+	div {
+		/* text-wrap: unset; */
+		display: block;
+		height: 200px;
+		width: auto;
+		font-size: 0px;
+	}
+
+	div::before {
+		content: "";
+		display: block;
+		float: right;
+		width: 100px;
+		height: auto;
+		aspect-ratio: 1 / 1;
+		background-image: url(https://cdn3.emoji.gg/emojis/491768-snowsgiving-sparkle.png);
+		background-position: bottom center;
+		background-repeat: no-repeat;
+		background-size: contain;
+	}
+
+	div::after {
+		content: "Or.... You could do something a bit naughty. You could leave some poop for them to dig up. Not quite the most savoury of gifts, but hey, maybe they'd appreciate it...";
+		font-size: medium;
+		order: -1;
+	}
+
+	button {
+		display: block;
+		width: fit-content;
+		position: absolute;
+		bottom: 0;
+		right: 0;
+	}
+}
+
+
+
+/* gift form */
+center form#frmGifting {
+
+	&::before {
+		content: "Gift";
+	}
+
+	input[type="checkbox"] {
+		appearance: unset;
+		display: inline-block;
+		height: 16px;
+		width: auto;
+		aspect-ratio: 1 / 1;
+		background-color: var(--discord-dark);
+		border-radius: 4px;
+
+		&:hover, &:focus {
+			outline: 0;
+			cursor: pointer;
+		}
+
+		&:checked {
+			background-color: var(--discord-blurple);
+			background-image: url(https://cdn3.emoji.gg/emojis/4847-blurple-check.png);
+			background-size: contain;
+		}
+	}
+
+	tr:has(input[name="anonymous"]) {
+		display: flex !important;
+		flex-direction: row-reverse;
+		gap: 8px;
+		position: absolute;
+		background-color: var(--discord-lighter);
+		border: 1px solid var(--discord-border);
+		padding: 8px;
+		border-radius: 8px;
+		bottom: -24px;
+		left: 0;
+		right: 0;
+		margin-inline: auto;
+		width: fit-content;
+	}
+
+	tr:has(input[value="gift"]) {
+		order: 1;
+	}
+
+	td:has(+ td>input[type="text"]) {
+		display: none;
+	}
+
+	tbody {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+
+	/* beetle icon next to the sb / gb inputs */
+	td:has(input[name="sb"], input[name="gb"]) {
+		display: flex !important;
+		align-items: center;
+		justify-content: center;
+
+		&::before {
+			content: "";
+			display: block;
+			min-height: 23px;
+			min-width: 20px;
+			margin-right: 10px;
+			background: var(--beetle-icon) center / 100% no-repeat;
+		}
+	}
+
+	td:has(input[name="sb"]) {
+		--beetle-icon: url(https://static.lioden.com/img/layout/icon-beetle-silver.png);
+	}
+
+	td:has(input[name="gb"]) {
+		--beetle-icon: url(https://static.lioden.com/img/layout/icon-beetle-gold.png);
+	}
+}
+
+
+center table.table:has(form#frmGifting) {
+	max-width: var(--gifting-width);
+	color: var(--discord-white);
+	order: -4;
+	margin: 0px;
+	background-color: var(--discord-light);
+	border: 1px solid var(--discord-border);
+	border-bottom: none;
+
+	br {
+		display: none;
+	}
+
+	table, tr, td {
+		display: block;
+	}
+
+	tbody {
+		display: flex;
+		flex-direction: column;
+	}
+
+	table {
+		background-color: transparent;
+	}
+
+	/* i (choice in the og flavor text) and a ("view their wishlist?") reformated for fancy custom wishlist */
+	/* will figure out a toggle for this in the profile customization eventuallyyyy */
+	i, a {
+		position: absolute;
+		display: block;
+		margin: 0 var(--large-padding) -92px;
+		padding: var(--small-padding);
+		border-bottom: none !important;
+		border-radius: 6px 6px 0 0;
+	}
+
+	i {
+		width: -webkit-fill-available;
+		width: stretch;
+		background-color: var(--discord-lighter);
+		font-style: normal;
+		text-indent: 0;
+		bottom: 0;
+		left: 0;
+		border: 1px solid var(--discord-border);
+
+		&::before, &::after {
+			display: inline-block;
+			font-size: medium;
+			font-weight: bold;
+		}
+
+		&::before {
+			content: var(--player-name);
+		}
+
+		&::after {
+			content: "'s Wishlist";
+		}
+	}
+
+	a {
+		bottom: 0;
+		right: 0;
+
+		&::before {
+			display: inline-block;
+			content: "View All";
+			font-size: small;
+			font-weight: normal;
+		}
+
+		&:hover::before {
+			text-decoration: underline !important;
+		}
+	}
+
+	td.top {
+		border-radius: 6px 6px 0 0;
+		font-size: 0;
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 4px;
+
+		&::before {
+			content: "";
+			background-image: var(--gift-icon);
+			background-position: center;
+			background-size: cover;
+			display: block;
+			width: 20px;
+			height: 20px;
+		}
+		&::after {
+			display: block;
+			font-size: medium;
+			content: "Happy Snuhmas!";
+		}
+	}
+
+	td.right {
+		display: flex;
+		position: relative;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		padding: var(--large-padding);
+		font-size: 0;
+		column-gap: 12px;
+		margin-bottom: 40px;
+	}
+
+	form {
+		order: -2;
+		flex: 0 0 calc(50% - 6px);
+		min-width: 0;
+		border: 1px solid var(--discord-border);
+		border-radius: 6px;
+		font-size: initial;
+		background-color: var(--discord-lighter);
+	}
+}
+
+center:has(.custom-table-bg) table.table:has(form#frmGifting) {
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+/* gift and poop only stack on phone-sized screens */
+@media (max-width: 767px) {
+	center table.table:has(form#frmGifting) form {
+		flex-basis: 100%;
+	}
+}
+
+@media (max-width: 1500px) {
+	/* giving tables (gift form, gift complete / inactive, owner's bundles) go full width */
+	center:has(form#frmGifting) {
+		--gifting-width: 100%;
+	}
+
+	center table.table:has(form#frmGifting) {
+		width: 100%;
+	}
+
+	#fraProfileContent ~ table.table[width="500"]:not(#about, #player, table.table ~ table.table, :has(form#frmGifting)) {
+		width: 100%;
+		margin-inline: 0;
+	}
+
+	/* event features (and the alert right before one) turn into a little popup above the welcome back pagedoll */
+	#pageContainer > center {
+		--popup-left: 10px;
+		--popup-bottom: 70px; /* welcome back is 50px tall and 10px off the bottom, plus a 10px gap */
+		--popup-width: 222px; /* same as welcome back */
+
+		> div.feature,
+		> .alert:has(+ div.feature) {
+			position: fixed;
+			left: var(--popup-left);
+			bottom: var(--popup-bottom);
+			z-index: 1000;
+			width: var(--popup-width) !important;
+			max-width: none !important;
+			height: auto !important;
+			margin: 0 !important;
+			box-shadow: var(--discord-darkest) 0 5px 12px 0;
+		}
+
+		> div.feature {
+			padding: 10px;
+			font-size: 13px !important;
+
+			&::before {
+				--feature-sticker-size: 150px !important;
+				margin: 0 0 8px !important;
+			}
+
+			a {
+				font-size: inherit;
+			}
+		}
+
+		> .alert:has(+ div.feature) {
+			anchor-name: --event-popup;
+			display: block !important;
+			padding: 10px;
+			text-align: left;
+			font-size: 13px;
+		}
+
+		> .alert + div.feature {
+			position-anchor: --event-popup;
+			bottom: calc(anchor(top) + 8px);
+		}
+	}
+}
+
+/* ----------- Events: May ------------- */
+
+
+.container.main:has(
+	#pageContainer>.alert>a[href*="may_challenges"],
+	#pageContainer>.alert>a[href*="events"],
+	#pageContainer>.alert>a[href*="brotherhood"]
+
+	) {
+
+	
+	.navbar-nav>li:has(>a[href="/event.php"]){
+		a {
+			color: var(--discord-white);
+		}
+
+		&::before {
+			display: inline;
+			content: " ";
+			background: var(--discord-white);
+			width: 12px;
+			height: 12px;
+			border-radius: 500px;
+			position: absolute;
+			left: -18px;
+			top: 12px; 
+		}
+	}
+}
+
+
 
 /* ---------------- breadcrumb ----------------  */
 .breadcrumb {
@@ -1811,25 +2120,6 @@ center table.table:has(form#frmGifting) {
 	align-content: center;
 	align-items: center;
 	margin-bottom: 10px;
-
-
-	/* notif bell. testing checkbox rn */
-
-	/* &::after {
-		content: " ";
-		background-image: var(--notifcation-icon);
-		background-size: cover;
-		/* background-color: blue; */
-	/* width: 24px; */
-	/* height: 24px; */
-	/* display: inline-block; */
-	/* position: absolute; */
-	/* right: 0; */
-	z-index: 0;
-	
-	
-	
-	/* }  */
 
 
 	>.active,
@@ -1888,48 +2178,7 @@ center table.table:has(form#frmGifting) {
 	margin-bottom: -45px !important;
 	margin-left: auto !important;
 	text-align: right;
-	/* right: 0px; */
-	/* top: 0; */
 	position: static;
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 
 	form[method="post"] {
     width: 100%;
@@ -1950,10 +2199,6 @@ center table.table:has(form#frmGifting) {
 		margin: 0;
 		padding-left: 25px;
 		float: none;
-		/* position: static; */
-		
-		
-		
 
 		&:hover {
 			border-color: var(--discord-dark-blurple);
@@ -4754,7 +4999,7 @@ form[method="post"]:has(>#about) {
 		left: 0px;
 		display: block;
 		background-size: contain;
-		transform: scale(1.02);
+		transform: scale(1.06);
 	}
 	
 /* header */
@@ -5110,7 +5355,7 @@ if no: replace with fake friend button + move message button */
 	position: absolute;
 	left: 0px;
 	bottom: -60px;
-	transform: scale(1.02);
+	transform: scale(1.06);
 }
 
 /* player pfp */
@@ -5126,6 +5371,80 @@ if no: replace with fake friend button + move message button */
 	object-fit: cover;
 	object-position: var(--player-pfp-position);
 }
+
+/* player profile frame wip */
+
+/* #player {
+
+	tbody {
+		z-index: 5;
+	}
+
+	&::before {
+		display: block;
+		content: " ";
+		position: absolute;
+		background-image: url(https://cdn.discordapp.com/media/v1/collectibles-shop/1522380815538065549/1522381615484108914/static);
+		background-size: contain;
+		background-position: center top;
+		background-repeat: no-repeat;
+		width: 100%;
+		height: 350px;
+		top: -100px;
+		right: 0;
+		z-index: 0;
+		transform: scale(1.06);
+	}
+
+	&::after {
+		display: block;
+		content: " ";
+		position: absolute;
+		background-image: url(https://cdn.discordapp.com/media/v1/collectibles-shop/1522380815538065549/1522381620278067314/static);
+		background-size: contain;
+		background-position: center bottom;
+		background-repeat: no-repeat;
+		width: 100%;
+		height: 350px;
+		bottom: -40px;
+		right: 0;
+		z-index: 0;
+		transform: scale(1.08);
+	}
+
+	>tbody::before {
+		display: block;
+		content: " ";
+		position: absolute;
+		background-image: url(https://cdn.discordapp.com/media/v1/collectibles-shop/1522380815538065549/1522381608047345756/static);
+		background-size: contain;
+		background-position: center top;
+		background-repeat: no-repeat;
+		width: 100%;
+		height: 350px;
+		top: -100px;
+		right: 0;
+		z-index: 50;
+		transform: scale(1.06);
+	}
+
+	>tbody::after {
+		display: block;
+		content: " ";
+		position: absolute;
+		background-image: url(https://cdn.discordapp.com/media/v1/collectibles-shop/1522380815538065549/1522381611776348200/static);
+		background-size: contain;
+		background-position: center bottom;
+		background-repeat: no-repeat;
+		width: 100%;
+		height: 350px;
+		bottom: -40px;
+		right: 0;
+		z-index: 50;
+		transform: scale(1.08);
+	}
+} */
+
 
 /* player status */
 
@@ -6209,7 +6528,11 @@ center>div.row:has(a[href*="stud_requests"]) {
 /* ------------------- COMMENT BOX ADJUSTMENTS ---------------------- */
 
 /* comment box to message box */
-center{
+center {
+	#makeComment, #commentBox {
+		order: -2;
+	}
+
 	#makeComment {
 		margin: 10px 0;
 		display: flex;
