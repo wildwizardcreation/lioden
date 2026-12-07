@@ -1,4 +1,4 @@
-/* hi!! welcome to the discord den theme! */
+/* hi!! welcome to dencord.css! */
 
 /* you can find most self explanatory customization in the vars below. replacing the urls and adjusting
 the colors will change the layout! either refresh after changes or use [live lioden editor] 
@@ -1639,6 +1639,12 @@ center:has(form#frmGifting) {
 	--feature-width: calc(380px);
 	--gifting-width: calc(100% - var(--feature-width) - 15px);
 	--feature-sticker: url(https://cdn3.emoji.gg/emojis/370241-snowsgiving-comfy.png);
+	--gift-card-background: var(--discord-lighter);
+	/* --gift-card-background: linear-gradient(160deg, color-mix(in oklch, var(--discord-blurple) 55%, var(--discord-lighter)) 0%, var(--discord-lighter) 75%); */
+	--poop-card-background: var(--discord-lighter);
+	--gift-card-sticker: url(https://cdn3.emoji.gg/emojis/646212-snowsgiving-gift.png);
+	--poop-card-sticker: url(https://cdn3.emoji.gg/emojis/491768-snowsgiving-sparkle.png);
+	--card-sticker-size: 96px;
 
 	tbody:has(input[type="checkbox"]:checked) button[type="submit"]::after {
 		content: "(Anonymous)";
@@ -1731,82 +1737,131 @@ center:has(form#frmGifting) {
 
 /* both */
 form#frmGifting, form#frmGifting ~ form {
-	padding: 12px;
-	display: flex;
-	flex-direction: column;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-rows: auto 1fr;
+	column-gap: 12px;
+	padding: 20px 24px 24px;
+	text-align: left;
 
 	&::before {
-		order: -5;
-		font-size: larger;
+		grid-area: 1 / 1;
+		align-self: center;
+		font-size: 30px;
 		font-style: italic;
-		font-weight: bold;
+		font-weight: 900;
+		text-transform: uppercase;
+		letter-spacing: -0.5px;
+		line-height: 1;
+		color: var(--discord-white);
+	}
+
+	&::after {
+		content: "";
+		grid-area: 1 / 2;
+		width: var(--card-sticker-size);
+		aspect-ratio: 1 / 1;
+		margin: -40px -8px 8px 0;
+		background: var(--card-sticker) center / contain no-repeat;
+		pointer-events: none;
+		z-index: 10;
+	}
+
+	> table,
+	> div {
+		grid-area: 2 / 1 / 3 / 3;
+		border-top: 1px solid var(--discord-border) !important;
+		padding-top: 16px;
+		border-radius: 0;
 	}
 }
 
 /* poop form */
 form#frmGifting ~ form {
-	display: flex;
-	flex-direction: column;
-	position: relative;
-	/* justify-content: center; */
+	--card-sticker: var(--poop-card-sticker);
 
 	&::before {
 		content: "Poop";
 	}
 
 	div {
-		/* text-wrap: unset; */
-		display: block;
-		height: 200px;
-		width: auto;
-		font-size: 0px;
-	}
-
-	div::before {
-		content: "";
-		display: block;
-		float: right;
-		width: 100px;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
 		height: auto;
-		aspect-ratio: 1 / 1;
-		background-image: url(https://cdn3.emoji.gg/emojis/491768-snowsgiving-sparkle.png);
-		background-position: bottom center;
-		background-repeat: no-repeat;
-		background-size: contain;
+		width: auto;
+		text-align: left;
+		font-size: 0px;
 	}
 
 	div::after {
 		content: "Or.... You could do something a bit naughty. You could leave some poop for them to dig up. Not quite the most savoury of gifts, but hey, maybe they'd appreciate it...";
-		font-size: medium;
 		order: -1;
+		font-size: 14px;
+		line-height: 1.45;
+		color: var(--discord-dark-white);
 	}
 
 	button {
-		display: block;
-		width: fit-content;
-		position: absolute;
-		bottom: 0;
-		right: 0;
+		margin-top: auto;
+		align-self: flex-end;
 	}
 }
 
-
-
 /* gift form */
 center form#frmGifting {
+	--card-sticker: var(--gift-card-sticker);
 
 	&::before {
 		content: "Gift";
 	}
 
+	> table {
+		width: 100%;
+		max-width: none !important;
+		margin: 0;
+	}
+
+	.col.p-0 {
+		border-radius: 8px;
+		overflow: hidden;
+	}
+
+	.form-control {
+		border-radius: 8px;
+		outline: none;
+		border: none;
+	}
+
+	.form-control:focus {
+		outline: none;
+		box-shadow: none;
+	}
+
+	tbody {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		height: 100%;
+	}
+
+	tr {
+		width: 100%;
+	}
+
+	input[type="text"] {
+		width: 100%;
+		margin: 0;
+	}
+
 	input[type="checkbox"] {
 		appearance: unset;
 		display: inline-block;
-		height: 16px;
-		width: auto;
-		aspect-ratio: 1 / 1;
-		background-color: var(--discord-dark);
+		width: 18px;
+		height: 18px;
+		border: 1px solid var(--discord-lightest);
 		border-radius: 4px;
+		background-color: transparent;
 
 		&:hover, &:focus {
 			outline: 0;
@@ -1814,6 +1869,7 @@ center form#frmGifting {
 		}
 
 		&:checked {
+			border-color: var(--discord-blurple);
 			background-color: var(--discord-blurple);
 			background-image: url(https://cdn3.emoji.gg/emojis/4847-blurple-check.png);
 			background-size: contain;
@@ -1834,28 +1890,63 @@ center form#frmGifting {
 		right: 0;
 		margin-inline: auto;
 		width: fit-content;
+		align-items: center;
+        justify-content: center;
 	}
 
 	tr:has(input[value="gift"]) {
 		order: 1;
+		width: auto;
+		margin-top: auto;
+		align-self: flex-end;
 	}
 
 	td:has(+ td>input[type="text"]) {
 		display: none;
 	}
 
-	tbody {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
+	/* item picker */
+	.container-fluid,
+	.row {
+		padding: 0;
+		margin: 0;
+	}
+
+	.col.p-0 {
+		position: relative;
+
+		&::before {
+
+		}
+	}
+
+	.clearSelection {
+		position: absolute;
+		top: 50%;
+		right: 10px;
+		translate: 0 -50%;
+		width: 14px;
+		height: 14px;
+		padding: 0;
+		border: 0;
+		font-size: 0;
+		background: var(--dismiss-icon) center / contain no-repeat;
+		opacity: .7;
+		cursor: pointer;
+
+		&:hover {
+			opacity: 1;
+		}
+	}
+
+	input:placeholder-shown + .clearSelection {
+		display: none;
 	}
 
 	/* beetle icon next to the sb / gb inputs */
 	td:has(input[name="sb"], input[name="gb"]) {
 		display: flex !important;
 		align-items: center;
-		justify-content: center;
 
 		&::before {
 			content: "";
@@ -1988,6 +2079,43 @@ center table.table:has(form#frmGifting) {
 		font-size: 0;
 		column-gap: 12px;
 		margin-bottom: 40px;
+
+		/* nice / naughty pill wips */
+		/* &::after, &::before {
+			display: block;
+			position: absolute;
+			top: anchor(top);
+			left: calc((anchor(left) + anchor(right) - var(--card-sticker-size)) / 2);
+			translate: -50% -50%;
+			z-index: 11;
+			padding: 3px 10px;
+			border: 1px solid;
+			border-radius: 999px;
+			color: var(--discord-white);
+			font-size: 11px;
+			font-weight: 800;
+			line-height: 1.4;
+			letter-spacing: .04em;
+			text-transform: uppercase;
+			white-space: nowrap;
+			width: 80px;
+			padding: 6px;
+			text-align: center;
+		}
+
+		&::before {
+			content: "Nice";
+			position-anchor: --gift-card;
+			background-color: #265135;
+			border-color: #44855b;
+		}
+
+		&::after {
+			content: "Naughty";
+			position-anchor: --poop-card;
+			background-color: #bf524d;
+			border-color: #ec8883;
+		} */
 	}
 
 	form {
@@ -1995,9 +2123,15 @@ center table.table:has(form#frmGifting) {
 		flex: 0 0 calc(50% - 6px);
 		min-width: 0;
 		border: 1px solid var(--discord-border);
-		border-radius: 6px;
+		border-radius: 8px;
 		font-size: initial;
-		background-color: var(--discord-lighter);
+		background: var(--poop-card-background);
+		anchor-name: --poop-card;
+
+		&#frmGifting {
+			background: var(--gift-card-background);
+			anchor-name: --gift-card;
+		}
 	}
 }
 
@@ -2010,6 +2144,10 @@ center:has(.custom-table-bg) table.table:has(form#frmGifting) {
 @media (max-width: 767px) {
 	center table.table:has(form#frmGifting) form {
 		flex-basis: 100%;
+
+		& ~ form {
+			margin-top: 32px;
+		}
 	}
 }
 

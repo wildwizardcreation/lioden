@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="r-4qtqp9 r-yyyyoo r-dnmrzs r-bnwqim r-lrvibr r-m6rgpd r-1otekoa r-175dae4 r-1cciapn">
+  <g>
+    <g id="path">
+      <defs>
+        <path id="path-geometry" d="M 18.38 14 H 5 V 4 H 18.38 L 15.88 9 L 18.38 14 Z" style="fill-rule: nonzero; fill: inherit; fill-opacity: inherit; stroke: inherit"/>
+      </defs>
+      <use href="#path-geometry" style="fill: #000000; fill-opacity: 1; stroke: none"/>
+    </g>
+    <path d="M 3 2 h 18.61 l -3.5 7 l 3.5 7 H 5 v 6 H 3 V 2 Z m 2 12 h 13.38 l -2.5 -5 l 2.5 -5 H 5 v 10 Z"/>
+  </g>
+</svg>
