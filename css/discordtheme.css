@@ -685,7 +685,7 @@ body {
 	height: fit-content;
 	align-content: space-between;
 	justify-content: space-between;
-	align-items: center;
+	align-items: stretch;
 	
 	
 	
@@ -1125,20 +1125,21 @@ center:has(#player a[href*="compose"]) {
 }
 
 input.alert-checkbox, input.pinned-check {
+	width: 25px;
+	height: 25px;
+	aspect-ratio: 1 / 1;
 	z-index: 1;
 	order: -999;
 	-webkit-appearance: none;
 	-moz-appearance: none;
 	outline: none !important;
 	border: none !important;
-	margin: 5px;
+	margin: 0;
 	margin-bottom: -45px;
-	/* margin-right: 20px; */
-	/* margin-left: auto; */
+	margin-top: 12px;
+	margin-right: 14px;
 	background-size: cover;
-	width: 25px;
-	aspect-ratio: 1;
-	display: inline-block;
+	display: block;
 	position: relative;
 	
 	&:hover {
@@ -1170,7 +1171,7 @@ input.pinned-check {
 		font-weight: bold;
 		padding: 11px;
 		border-radius: 10px;
-		box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
+		box-shadow: var(--discord-darkest) 0 5px 12px 0px;
 		animation: .05s ease-in-out 0s 1 tooltipHover;
 		z-index: 100;
 		line-height: 16px;
@@ -1215,7 +1216,7 @@ input.alert-checkbox {
 		font-weight: bold;
 		padding: 11px 14px;
 		border-radius: 10px;
-		box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
+		box-shadow: var(--discord-darkest) 0 5px 12px 0px;
 		animation: .05s ease-in-out 0s 1 tooltipHover;
 		z-index: 100;
 		line-height: 16px;
@@ -1234,7 +1235,7 @@ input.alert-checkbox {
 	right: 0px;
 	bottom: 0px;
 	width: 14px;
-	aspect-ratio: 1/1;
+	aspect-ratio: 1 / 1;
 	border-radius: 100px;
 	border: 3px solid var(--discord-dark);
 	background-color: var(--discord-notif-red);
@@ -1586,11 +1587,11 @@ center:has(#player :is(a[href*="compose"]))   */
 
 	tr:nth-child(2) {
 		padding: 20px;
-		height: stretch;
+		height: 100%;
 		display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
 	}
 
 	td.right {
@@ -6875,6 +6876,7 @@ center>#commentBox {
 	padding: 0px !important;
 	padding-right: 7px !important;
 	margin-bottom: 13px;
+	position: relative;
 
 	div {
 		padding: 5px 0px;
@@ -6917,16 +6919,30 @@ small.text-muted {
 	color: #82838b;
 	display: inline-block;
 
-
-
-
 	a {
 		margin-left: -17px;
 		font-size: 15px;
 		color: #efefef;
 		background-color: var(--message-background);
 	}
+	
+	a:hover {
+		text-decoration: underline;
+	}
+	
+}
 
+.commentText small.text-muted a::before {
+		content: " ";
+		display: block;
+		background-color: blue;
+		position: absolute;
+		height: 40px;
+		aspect-ratio: 1;
+		left: 12px;
+		top: 8px;
+		border-radius: 999px;
+		opacity: 0;
 }
 
 
