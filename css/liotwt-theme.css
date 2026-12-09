@@ -1,0 +1,469 @@
+/* hi!! welcome to the LioTwt theme! */
+
+/* you can find most self explanatory customization in the vars below. replacing the urls and adjusting
+the colors will change the layout! either refresh after changes or use [live lioden editor] 
+to see the changes in real time :] */
+
+/* there's a lot of extra bits and bobs that aren't at all necessary,
+but they're fun and really enrich the immersion imo */
+
+/* if you want to add these extra bits, just add a <div> with the class of the thing you want
+to your profile! the div itself doesn't have to have any content, or you can add
+the class to whatever "main" div your html is in */
+
+/* you can find a list of all the classes and what they add below */
+
+/* thanks for checking out my work!! happy customizing :D */
+
+
+/* ----------- CUSTOM CLASS LIST ----------- */
+
+/* 
+
+.discord-cave-icons -> adds "server" icons to caves to futher mimic the discord apps page
+.discord-mound-icons -> adds "server" icons to mounds to futher mimic the discord apps page
+
+.discord-cave-descriptions -> adds descriptions to caves to futher mimic the discord apps page
+.discord-mound-descriptions -> adds descriptions to mounds to futher mimic the discord apps page
+
+
+.discord-custom-profile -> SUPER SCUFFED!! MAY NOT WORK!! -> shifts the entirety of the 'profile' content
+to the fake user profile (below the comments and next to the lion profile)
+
+.lightmode -> does nothing (yet!)
+*/
+
+
+/* icons courtesy of
+
+https://www.jreiss.net/twitter-icons
+
+*/
+
+
+/* ------------------- TO DO ------------------- */
+
+/* ------------------- general distribution and webmaster stuff ------------------- */
+/* - get a proper forum post for my css MAYBE a seperate one for beta testing */
+
+/* ------------------- QOL stuff ------------------- */
+/* - move both chatbox adjustment blocks to the top of the sheet */
+/* - properly label each section of the sheet */
+/* - documentation wiki */
+
+:root {
+
+	/* root vars */
+	--twt-bg: black;
+	--twt-active-bg: rgb(32, 35, 39);
+    --twt-border: rgb(47, 51, 54);
+    --twt-hover-bg: rgb(22, 24, 28);
+    --twt-menu-hover-bg: rgba(255, 255, 255, 0.03);
+    --twt-tab-hover-backdrop: rgba(231, 233, 234, 0.1);
+    --twt-text-primary: rgb(231, 233, 234);
+    --twt-text-secondary: rgb(113, 118, 123);
+	
+	--twt-theme-primary: rgb(29, 155, 240);
+    --twt-theme-accent: rgb(142, 205, 248);
+    --twt-theme-hover: rgb(26, 140, 216);
+
+
+	--twt-link: var(--twt-theme-primary);
+
+	/* 
+	body.LightsOut {
+    --background: black;
+    --cpft-active-bg: rgb(32, 35, 39);
+    --cpft-border: rgb(47, 51, 54);
+    --cpft-hover-bg: rgb(22, 24, 28);
+    --cpft-menu-hover-bg: rgba(255, 255, 255, 0.03);
+    --cpft-tab-hover-backdrop: rgba(231, 233, 234, 0.1);
+    --cpft-text-primary: rgb(231, 233, 234);
+    --cpft-text-secondary: rgb(113, 118, 123);
+
+	--cpft-active-bg: rgb(32, 35, 39);
+    --cpft-border: rgb(47, 51, 54);
+    --cpft-hover-bg: rgb(22, 24, 28);
+    --cpft-menu-hover-bg: rgba(255, 255, 255, 0.03);
+    --cpft-tab-hover-backdrop: rgba(231, 233, 234, 0.1);
+    --cpft-text-primary: rgb(231, 233, 234);
+    --cpft-text-secondary: rgb(113, 118, 123);
+	}
+	*/
+
+	/* brand vars */
+	--twt-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1em' height='1em' viewBox='0 0 16 16'%3E%3Cpath fill='%23000' d='M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518a3.3 3.3 0 0 0 1.447-1.817a6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429a3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218a3.2 3.2 0 0 1-.865.115a3 3 0 0 1-.614-.057a3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15'/%3E%3C/svg%3E");
+
+
+	/* ------------------- utility vars ------------------- */
+	--blank: url("https://cdn3.emoji.gg/emojis/7352-blank.png");
+	--default-pfp: url(https://archive.org/download/discordprofilepictures/discordblue.png);
+	--message-background: #1a1a1e;
+	--message-highlight-background: #242428;
+	--message-ping: #ce9c5c;
+	--message-ping-background: #25201c;
+	--message-ping-hover: #1f1d1d;
+	--gold-beetle-icon: url(https://cdn3.emoji.gg/emojis/5611-evolving-badge-nitro-15-months.png);
+	--silver-beetle-icon: url(https://cdn3.emoji.gg/emojis/99057-orbs-discord.png);
+	--banner-height: 215px;
+	--auto-text-color: oklch(from var(--player-primary) calc((0.6 - l) * 1000) 0 0);
+
+	/* ------------------- customization vars ------------------- */
+	--server-name: "Wizard's Epic Den";
+	--player-name: "The Wizard";
+
+
+	/* player "profile" colors, info, and images */
+	--player-border: ;
+	--player-primary: #2e3530;
+	--player-secondary: #241728;
+	--player-buttons: oklch(from var(--player-primary) calc(l + (0.5 - l) * 0.3) c h);
+	--player-buttons-hover: oklch(from var(--player-buttons) calc(l + (0.5 - l) * 0.4) c h);
+	--player-buttons-active: oklch(from var(--player-buttons) calc(l + (0.5 - l) * 0.7) c h);
+
+	--player-pronouns: "he/him or gam/er";
+	--player-description: "test test lalala yayyyyyy";
+	--player-status: "test test lalala statrus!!! :3";
+	--player-badge: url("https://cdn3.emoji.gg/emojis/8495-hypesquad-house-of-bravery.gif");
+
+	
+	/* player "profile" images */
+	--player-header: url("https://i.pinimg.com/1200x/5d/81/1b/5d811bacb86ae786f4803bd81cdacdc8.jpg");
+	--player-pfp: url("https://64.media.tumblr.com/f720506dbf88ed989fb14a90f887f2da/d55ba5e560b5fe3d-53/s500x750/afc4029a87e01ebf73ff6350fbdccdaf3f221959.gifv");
+	--player-pfp-position: 25%;
+	--player-avatar-decor: url("https://discord-decoration.art/decorations/santa_cat_ears.png");
+
+
+	/* lion "profile" colors, info, and images */
+	--lion-border: ;
+	--lion-primary: #242429;
+	--lion-secondary: #323237;
+	--lion-buttons: oklch(from var(--lion-primary) calc(l + (0.5 - l) * 0.3) c h);
+	--lion-buttons-hover: oklch(from var(--lion-buttons) calc(l + (0.5 - l) * 0.4) c h);
+	--lion-buttons-active: oklch(from var(--lion-buttons) calc(l + (0.5 - l) * 0.7) c h);
+	
+	/* lion "profile" images */
+	--lion-header: url("https://64.media.tumblr.com/84cab2875d316c4abc251ef7460eb5d3/762c38b2d9a400e5-bc/s540x810/d8fa449274740daf766aece2cd6782d733a8026d.gif");
+	--lion-pfp: url("https://cdn3.emoji.gg/emojis/33751-epiccat.png");
+	/* <- leave blank for normal lion headshot */
+	--lion-avatar-decor: url("https://discord-decoration.art/decorations/call_of_duty_mobile.png");
+
+
+	/* ------------------- cave customization ------------------- */
+
+	/* default images (leave vars blank to keep these) */
+	--default-cave-image: url("https://cdn.prod.website-files.com/5f9072399b2640f14d6a2bf4/672165db4c87e38208370925_Products%20%26%20Features%20-%201%20(2)-p-2600.png");
+	--default-cave-icon: url("https://cdn.prod.website-files.com/5f9072399b2640f14d6a2bf4/672165db4c87e38208370925_Products%20%26%20Features%20-%201%20(2)-p-2600.png");
+
+	/* unsorted */
+	--unsorted-cave-image: url("https://cdn.prod.website-files.com/5f9072399b2640f14d6a2bf4/66eb67698c19f39b38d643ab_image1.png");
+	--unsorted-cave-icon: url("https://cdn3.emoji.gg/emojis/985781-magnifying-glass.png");
+	--unsorted-cave-description: "TEST TEST TEST LALALALAAAAAAAAAAAAAAAAAAAAAAAAAA";
+
+	/* nesting */
+	--pregnant-cave-image: url("https://cdn.prod.website-files.com/5f9072399b2640f14d6a2bf4/648cef33984677d825ca2763_PortalArticleHeader_1800x720.png");
+	--pregnant-cave-icon: url("https://cdn3.emoji.gg/emojis/423717-discord-heart.png");
+	--pregnant-cave-description: "TEST TEST TEST LALALALA";
+
+
+	/* overview */
+	--overview-cave-image: url("https://cdn.prod.website-files.com/5f9072399b2640f14d6a2bf4/611580b41ebb6e0f81f958c8_0_D9T4mJniZUz2QeQx.png");
+	--overview-cave-icon: url("https://cdn3.emoji.gg/emojis/445181-discord-orbsbook.png");
+	--overview-cave-description: "TEST TEST TEST LALALALA";
+}
+
+
+[hidden] {
+	display: none !important;
+}
+
+/* mass adjust */
+a:link,
+a:visited,
+a:active,
+a {
+	color: var(--twt-link);
+}
+
+a:hover {
+	color: var(--twt-link);
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+}
+
+p,
+h5,
+h4,
+h3,
+h2,
+h1,
+.sidebar h3,
+#pageContainer {
+	color: var(--twt-text-primary);
+}
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+h5 {
+	margin: 0px;
+	padding: 0px;
+}
+
+.container,
+.row {
+	padding: 0px;
+}
+
+.row {
+	margin: 0px;
+}
+
+.table>tbody>tr>td {
+	padding: 0px;
+}
+
+center p:empty,
+center p:empty+p,
+form > p:empty,
+center > p,
+br.clear+p,
+br.clear,
+#pageContainer > br,
+center > br,
+div.dynastycollection+p {
+	display: none;
+}
+
+/* temporary! */
+
+#fraProfileContent {
+	display: none;
+}
+
+
+body {
+	background: var(--twt-bg);
+}
+
+.container.main {
+	display: flex;
+	flex-direction: row;
+	border: none;
+	box-shadow: none;
+	margin: 0 auto;
+	padding: 0;
+	background: none;
+}
+
+.row {
+	border: none;
+}
+
+.breadcrumb {
+	display: none;
+}
+
+/* navbar to southpaw sidebar */
+
+nav.navbar {
+	background-color: var(--twt-bg);
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	border: none;
+}
+
+ul.visible-lg {
+	display: flex !important;
+	flex-direction: column;
+
+	--icon-size: 22px;
+
+	
+	/* ordering */
+
+	li:has(a[href*="territory"]) {
+		order: 1;
+	}
+
+	li {
+		padding: 4px 0;
+		width: fit-content;
+
+		a:hover {
+			background-color: var(--twt-hover-bg) !important;
+		}
+
+		a {
+			color: var(--twt-text-primary) !important;
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+            justify-content: flex-start;
+			margin: 0;
+			padding: 12px;
+			text-transform: capitalize;
+			border-radius: 999px;
+			font-weight: normal;
+
+
+			/* icons */
+
+			&::before {
+				content: " ";
+				display: inline-block;
+				margin-right: 20px;
+				height: var(--icon-size);
+				aspect-ratio: 1 / 1;
+				background-color: currentColor;
+				-webkit-mask-image: var(--icon);
+				mask-image: var(--icon);
+				-webkit-mask-repeat: no-repeat;
+				mask-repeat: no-repeat;
+				-webkit-mask-size: 100% 100%;
+				mask-size: 100% 100%;
+			}
+
+			/* spacer */
+
+			&::after {
+				content: " ";
+				width: 20px;
+			}
+		}
+
+		 /* icons */
+
+		a[href*="territory"] {
+			--icon: url("https://wildwizardcreation.github.io/lioden/assets/twitter/user-filled.png");
+			font-weight: bold;
+		}
+
+		a[href*="explore"] {
+			--icon: url("https://wildwizardcreation.github.io/lioden/assets/twitter/user.png")
+		}
+
+		a[href*="hoard"] {
+			--icon: url("https://wildwizardcreation.github.io/lioden/assets/twitter/user.png")
+		}
+
+		a[href*="oasis"] {
+			--icon: url("https://wildwizardcreation.github.io/lioden/assets/twitter/user.png")
+		}
+		
+		a[href*="boards"] {
+			--icon: url("https://wildwizardcreation.github.io/lioden/assets/twitter/user.png")
+		}
+
+		a[href*="news"] {
+			--icon: url("https://wildwizardcreation.github.io/lioden/assets/twitter/user.png")
+		}
+
+		a[href*="event"] {
+			--icon: url("https://wildwizardcreation.github.io/lioden/assets/twitter/user.png")
+		}
+
+		a[href*="faq"] {
+			--icon: url("https://wildwizardcreation.github.io/lioden/assets/twitter/user.png")
+		}
+
+	}
+}
+
+/* lioden to twitter bird */
+a.navbar-brand {
+	margin: 0;
+	float: none;
+	/* background-color: blue; */
+	width: 52px;
+	height: 52px;
+
+
+	&::before {
+		/* background-image: var(--twt-icon);
+		background-repeat: no-repeat;
+		background-size: contain;
+		background-position: center; */
+		background-color: var(--twt-theme-primary);
+		-webkit-mask-image: var(--twt-icon);
+		mask-image: var(--twt-icon);
+		-webkit-mask-repeat: no-repeat;
+		mask-repeat: no-repeat;
+		-webkit-mask-size: 100% 100%;
+		mask-size: 100% 100%;
+
+		display: block;
+		content: " ";
+		height: 24px;
+		aspect-ratio: 1 / 1;
+	}
+
+	img {
+		display: none;
+	}
+}
+
+/* topbar stuff */
+
+/* welcomeback */
+
+.welcomeback {
+	position: fixed;
+	bottom: 0;
+	background-color: var(--twt-bg);
+	z-index: 999;
+
+}
+
+
+/* right hand sidebar */
+
+.sidebar {
+	background: var(--twt-bg);
+	border: none !important;
+}
+
+.col-md-12.col-xs-6 {
+	display: contents;
+}
+
+.col-md-3 .panel, .panel, .panel-default {
+	background: var(--twt-bg);
+	border: 1px solid var(--twt-border);
+	color: var(--twt-text-primary);
+	box-shadow: none;
+}
+
+
+/* central section */
+
+#pageContainer {
+	display: flex;
+	flex-direction: column;
+	background-color: var(--twt-bg);
+	border: 1px solid var(--twt-border);
+}
+
+center {
+	display: flex;
+	flex-direction: column;
+}
+
+
+/* user profile */
+
+#player {
+	order: -1;
+
+}
+
+/* lioden profile */
+
+form:has(#about) {
+	order: -1;
+}

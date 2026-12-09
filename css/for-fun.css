@@ -1,0 +1,147 @@
+:root {
+
+    --sidebar-width: 25%;
+
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+/* mass adjust */
+a:link,
+a:visited,
+a:active,
+a {
+}
+
+a:hover {
+}
+
+p,
+h5,
+h4,
+h3,
+h2,
+h1,
+.sidebar h3,
+#pageContainer {
+}
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+h5 {
+	margin: 0px;
+	padding: 0px;
+}
+
+.container,
+.row {
+	padding: 0px;
+}
+
+.row {
+	margin: 0px;
+}
+
+center p:empty,
+center p:empty+p,
+form > p:empty,
+center > p,
+br.clear+p,
+br.clear,
+#pageContainer > br,
+center > br,
+div.dynastycollection+p {
+	display: none;
+}
+
+/* temporary! */
+
+/* #fraProfileContent {
+	display: none;
+} */
+
+.container, .row {
+    &::before, &::after {
+        display: none;
+    }
+}
+
+
+body:not(.nolayout body) {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "eth sg"
+        "eth sfsfsggg";
+}
+
+.container.topbar {
+    position: absolute;
+    display: none;
+}
+
+.container.main {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: contents;
+}
+
+.container.main .row:nth-of-type(1) {
+    grid-area: sg;
+} 
+
+#pageContainer {
+    grid-area: sfsfsggg;
+}
+
+#pageSidebar {
+    grid-area: eth;
+    width: auto;
+    background-color: #eee;
+    order: -1;
+    float: none;
+    margin: 0;
+}
+
+.container.main .row:nth-of-type(2) {
+    display: contents;
+}
+
+/* .container.main .row:nth-of-type(2) {
+    &::before {
+        display: none;
+    }
+
+    display: flex;
+    flex-direction: row-reverse;
+} */
+
+
+/* navbar to southpaw sidebar */
+
+/* nav.navbar {
+	background-color: var(--twt-bg);
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	border: none;
+} */
