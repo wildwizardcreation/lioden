@@ -6819,6 +6819,7 @@ center>#commentBox {
 .comment .commentText {
 	flex-grow: 4;
 	margin-left: 6px;
+	background-color: inherit;
 }
 
 .comment .bad {
@@ -6896,7 +6897,7 @@ center>#commentBox {
 	background-color: var(--message-highlight-background) !important;
 
 	small.text-muted>a {
-		background-color: var(--message-highlight-background);
+		background-color: inherit;
 	}
 }
 
@@ -6917,21 +6918,18 @@ small.text-muted {
 	align-content: center;
 	align-items: center;
 /* 	justify-content: center; */
-	gap: 5px;
-/* 	background: linear-gradient(to right, #e63946 2ch, #222222 2ch);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent; */
+	gap: 6px;
+/*! background: linear-gradient(to right, #e63946 2ch, #222222 2ch); */ /*! -webkit-background-clip: text; */ /*! background-clip: text; */ /*! color: transparent; */
 
 	position: relative;
 	width: fit-content;
+	background-color: inherit;
 	a {
 		order: -1;
 		margin-left: 0px;
-		margin-right: -2ch;
 		font-size: 15px;
 		color: #efefef;
-		background-color: var(--message-background);
+		background-color: inherit;
 		z-index: 1;
 	}
 	
@@ -7430,20 +7428,24 @@ a[href="/territory.php?id=425531"]::after {
 		content: " ";
 		width: 20px;
 		height: 20px;
+		margin-right: calc(-2ch + -8px);
+		z-index: 1;
 		background-image: var(--gifting-icon);
 		background-size: contain;
 		background-repeat: no-repeat;
 		pointer-events: auto;
 		cursor: pointer;
+		order: -1;
 	}
 
 	&::before {
 		position: absolute;
+		order: -1;
 		content: "Merry Snuhmas 2026!";
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		right: -60px;
+		right: 50px;
 		top: -40px;
 		opacity: 0;
 		pointer-events: none;
