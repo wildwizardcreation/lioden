@@ -752,7 +752,7 @@ body {
 /* emojis */
 #fraProfileContent span {
 	
-	&.three, &.pat, &.blush, &.ha, &.cool, &.snuh-2026 {
+	&.three, &.pat, &.blush, &.ha {
 		display: inline-block;
 		vertical-align: bottom;
 		height: 20px;
@@ -775,18 +775,6 @@ body {
 
 	&.ha {
 		content: url(https://static.lioden.com/images/emotes/ha.png);
-	}
-	
-	&.cool {
-		content: url(https://static.lioden.com/images/emotes/cool.png);
-	}
-	
-	&.ha {
-		content: url(https://static.lioden.com/images/emotes/ha.png);
-	}
-	
-	&.snuh-2026 {
-		content: url(https://cdn3.emoji.gg/emojis/286053-cyangift.gif);
 	}
 }
 
@@ -879,7 +867,7 @@ div.pinned-message {
 		color: var(--discord-darkest-white);
 	}
 
-	p, h1, h2, h3, h4, h5, span.small:not(p>span) {
+	p, h1, h2, h3, h4, h5, span.small {
 		margin-bottom: 10px;
 	}
 }
@@ -3258,7 +3246,7 @@ a[href="/inbox.php"]>span.badge {
 		font-weight: bold;
 		padding: 10px;
 		border-radius: 10px;
-		box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
+		box-shadow: var(--discord-darkest) 0 5px 12px 0px;
 		animation: .05s ease-in-out 0s 1 tooltipHover;
 		z-index: 999;
 		top: 23px;
@@ -3391,18 +3379,6 @@ a[href="/inbox.php"]>span.badge {
 
 	}
 
-}
-
-@keyframes tooltipHover {
-	0% {
-		transform:
-			translateY(-3%) scale(.98);
-	}
-
-	100% {
-		transform:
-			translateY(0%) scale(1);
-	}
 }
 
 
@@ -6929,13 +6905,26 @@ center>#commentBox {
 
 small.text-muted {
 	color: #82838b;
-	display: inline-block;
+	display: inline-flex;
+	align-content: center;
+	align-items: center;
+/* 	justify-content: center; */
+	gap: 5px;
+/* 	background: linear-gradient(to right, #e63946 2ch, #222222 2ch);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent; */
 
+	position: relative;
+	width: fit-content;
 	a {
-		margin-left: -17px;
+		order: -1;
+		margin-left: 0px;
+		margin-right: -2ch;
 		font-size: 15px;
 		color: #efefef;
 		background-color: var(--message-background);
+		z-index: 1;
 	}
 	
 	a:hover {
@@ -7382,4 +7371,104 @@ a[href="/territory.php?id=425531"]::after {
 .comment small.text-muted>a[href="/territory.php?id=414436"],
 .comment small.text-muted>a[href="/territory.php?id=425531"] {
 	color: #81aecf;
+}
+
+
+
+/* December 2026!!  */
+/* thank you for all the support! :D */
+
+#commentBox {
+	--gifting-icon: url("https://cdn3.emoji.gg/emojis/286053-cyangift.gif");
+}
+
+
+.commentText .text-muted:has(
+	a[href="/territory.php?id=365522"],
+	a[href="/territory.php?id=606836"],
+	a[href="/territory.php?id=127817"],
+	a[href="/territory.php?id=463822"],
+	a[href="/territory.php?id=443587"],
+	a[href="/territory.php?id=215238"],
+	a[href="/territory.php?id=332100"],
+	a[href="/territory.php?id=605053"],
+	a[href="/territory.php?id=579219"],
+	a[href="/territory.php?id=355460"],
+	a[href="/territory.php?id=559428"],
+	a[href="/territory.php?id=256971"],
+	a[href="/territory.php?id=233917"],
+	a[href="/territory.php?id=539402"],
+	a[href="/territory.php?id=436457"],
+	a[href="/territory.php?id=610014"],
+	a[href="/territory.php?id=520301"],
+	a[href="/territory.php?id=460902"],
+	a[href="/territory.php?id=494877"],
+	a[href="/territory.php?id=608477"],
+	a[href="/territory.php?id=7139"],
+	a[href="/territory.php?id=547414"],
+	a[href="/territory.php?id=24545"],
+	a[href="/territory.php?id=591298"],
+	a[href="/territory.php?id=433088"],
+	a[href="/territory.php?id=472965"]
+) {
+	pointer-events: none;
+
+	& a {
+		pointer-events: auto;
+	}
+
+	&::after {
+		display: inline-block;
+		content: " ";
+		width: 20px;
+		height: 20px;
+		background-image: var(--gifting-icon);
+		background-size: contain;
+		background-repeat: no-repeat;
+		pointer-events: auto;
+		cursor: pointer;
+	}
+
+	&::before {
+		position: absolute;
+		content: "Merry Snuhmas 2026!";
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		right: -60px;
+		top: -40px;
+		opacity: 0;
+		pointer-events: none;
+		height: 35px;
+		font-size: 12px;
+		background-color: var(--discord-light);
+		border: 1px solid var(--discord-border);
+		color: #f3f3f3;
+		padding: 5px 10px;
+		border-radius: 10px;
+		width: max-content;
+		z-index: 999;
+	}
+
+	/* ignores link hovers while still allowing the after :3 */
+	&:not(:has(a:hover)):hover::before {
+		opacity: 1;
+		animation: 0.15s ease-out forwards tooltipHover;
+	}
+}
+
+
+/* animations! */
+@keyframes tooltipHover {
+	0% {
+		transform:
+			translateY(3%) scale(.98);
+		opacity: 0;
+	}
+
+	100% {
+		transform:
+			translateY(0%) scale(1);
+		opacity: 1;
+	}
 }
