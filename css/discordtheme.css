@@ -1428,14 +1428,18 @@ input.alert-checkbox {
 
 /* event-specific widgets and interactions and stufffff */
 
-center>.alert:nth-of-type(1):has(+ .feature) {
-	color: blue !important;
-	order: -3;
-	display: inline-flex !important;
-	max-width: var(--feature-width);
-	margin: 0;
-}
+center:not(:has(#player a[href*="refer"])) {
+	>.alert:nth-of-type(1):has(+ .feature) {
+		/* color: blue !important; */
+		order: -3;
+		display: inline-flex !important;
+		max-width: var(--feature-width);
+		margin: 0;
+	}
 
+	>.alert + .feature {
+	}
+}
 
 center > div.feature {
 	order: -3;
@@ -1537,29 +1541,29 @@ center div.feature:has(img[src*="/snuhlions/"]) {
 	}
 }
 
-/* wide screens: interactions sit beside the gift box, lined up with its top */
+/* wide screens: snuhlions sit beside the gift box */
 @media (min-width: 1501px) {
 	#pageContainer > center:has(form#frmGifting) {
 		> div.feature.auto.center {
 			align-self: flex-start;
 			margin: 0;
-		}
-
-		> .alert:has(+ div.feature) {
-			anchor-name: --snuh-alert;
-			align-self: flex-start;
-			width: var(--feature-width);
-			margin: 0;
+			margin-top: 10px;
 		}
 
 		> .alert + div.feature.auto.center {
+			anchor-name: --snuh-feature;
+			width: var(--feature-width);
+			height: auto;
+		}
+
+		> .alert:has(+ div.feature) {
 			position: absolute;
-			position-anchor: --snuh-alert;
+			position-anchor: --snuh-feature;
 			top: calc(anchor(bottom) + 10px);
 			bottom: auto;
 			left: anchor(left);
 			width: anchor-size(width);
-			height: auto;
+			margin: 0;
 		}
 	}
 }
@@ -1696,6 +1700,7 @@ center:has(form#frmGifting) {
 		border-top: none;
 		border-radius: 0 0 6px 6px;
 		margin-top: 0;
+		margin-bottom: 10px;
 	}
 
 	.custom-wishlist {
@@ -1824,7 +1829,7 @@ form#frmGifting ~ form {
 	}
 
 	div::after {
-		content: "Or.... You could do something a bit naughty. You could leave some poop for them to dig up. Not quite the most savoury of gifts, but hey, maybe they'd appreciate it...";
+		content: "Or... You could do something a bit naughty. You could leave some poop for them to dig up. Not quite the most savoury of gifts, but hey, maybe they'd appreciate it!";
 		order: -1;
 		font-size: 14px;
 		line-height: 1.45;
@@ -2002,6 +2007,7 @@ center table.table:has(form#frmGifting) {
 	color: var(--discord-white);
 	order: -4;
 	margin: 0px;
+	margin-top: 10px;
 	background-color: var(--discord-light);
 	border: 1px solid var(--discord-border);
 	border-bottom: none;
@@ -2196,10 +2202,10 @@ center:has(.custom-table-bg) table.table:has(form#frmGifting) {
 	}
 
 	/* event features (and the alert right before one) turn into a little popup above the welcome back pagedoll */
-	#pageContainer > center {
+	#pageContainer > center:not(:has(#player a[href*="refer"])) {
 		--popup-left: 10px;
-		--popup-bottom: 70px; /* welcome back is 50px tall and 10px off the bottom, plus a 10px gap */
-		--popup-width: 222px; /* same as welcome back */
+		--popup-bottom: 70px;
+		--popup-width: 222px;
 
 		> div.feature,
 		> .alert:has(+ div.feature) {
@@ -2240,7 +2246,45 @@ center:has(.custom-table-bg) table.table:has(form#frmGifting) {
 			position-anchor: --event-popup;
 			bottom: calc(anchor(top) + 8px);
 		}
+	}	
+
+	/* fix for the owner pov alerts. unrelated notifs were getting grouped under the pop-up! oops! */
+	
+	#pageContainer > center {
+		--popup-left: 10px;
+		--popup-bottom: 70px; 
+		--popup-width: 222px;
+
+		> div.feature {
+			padding: 10px;
+			font-size: 13px !important;
+			position: fixed;
+			left: var(--popup-left);
+			bottom: var(--popup-bottom);
+			z-index: 1000;
+			width: var(--popup-width) !important;
+			max-width: none !important;
+			height: auto !important;
+			margin: 0 !important;
+			box-shadow: var(--discord-darkest) 0 5px 12px 0;
+			
+			&::before {
+				--feature-sticker-size: 150px !important;
+				margin: 0 0 8px !important;
+			}
+
+			a {
+				font-size: inherit;
+			}
+		}
+
+		
+		> .alert + div.feature {
+			bottom: var(--popup-bottom);
+		}
+
 	}
+
 }
 
 /* ----------- Events: May ------------- */
