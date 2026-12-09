@@ -752,7 +752,7 @@ body {
 /* emojis */
 #fraProfileContent span {
 	
-	&.three, &.pat, &.blush, &.ha {
+	&.three, &.pat, &.blush, &.ha, &.cool, &.snuh-2026 {
 		display: inline-block;
 		vertical-align: bottom;
 		height: 20px;
@@ -773,8 +773,16 @@ body {
 		content: url(https://static.lioden.com/images/emotes/blush.png);
 	}
 
+	&.cool {
+		content: url(https://static.lioden.com/images/emotes/cool.png);
+	}
+	
 	&.ha {
 		content: url(https://static.lioden.com/images/emotes/ha.png);
+	}
+	
+	&.snuh-2026 {
+		content: url(https://cdn3.emoji.gg/emojis/286053-cyangift.gif);
 	}
 }
 
@@ -867,7 +875,7 @@ div.pinned-message {
 		color: var(--discord-darkest-white);
 	}
 
-	p, h1, h2, h3, h4, h5, span.small {
+	p, h1, h2, h3, h4, h5, span.small:not(p>span) {
 		margin-bottom: 10px;
 	}
 }
