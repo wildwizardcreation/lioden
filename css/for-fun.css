@@ -1,6 +1,7 @@
 :root {
 
-    --sidebar-width: 25%;
+    --sidebar-width: 300px;
+    --main-width: 80%;
 
 }
 
@@ -107,10 +108,14 @@ body:not(.nolayout body) {
 
 .container.main .row:nth-of-type(1) {
     grid-area: sg;
+    width: var(--main-width);
+    margin: 0 auto;
 } 
 
 #pageContainer {
     grid-area: sfsfsggg;
+    margin: 0 auto;
+    width: var(--main-width);
 }
 
 #pageSidebar {
