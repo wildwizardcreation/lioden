@@ -907,7 +907,7 @@ center:has(#player a[href*="compose"]) {
 
 	/* if true, disabled state */
 	#fraProfileContent .custom-channels {
-		a[href="https://www.lioden.com/territory.php?id=425531"] {
+		a[href$="/territory.php?id=425531"] {
 			pointer-events: none;
 			opacity: 0.5;
 
@@ -7493,6 +7493,14 @@ a[href="/territory.php?id=425531"]::after {
 	a[href="/territory.php?id=563145"],
 	a[href="/territory.php?id=460595"],
 	a[href="/territory.php?id=580537"],
+	a[href="/territory.php?id=535333"],
+	a[href="/territory.php?id=511468"],
+	a[href="/territory.php?id=562439"],
+	a[href="/territory.php?id=141382"],
+	a[href="/territory.php?id=458459"],
+	a[href="/territory.php?id=597743"],
+	a[href="/territory.php?id=213768"],
+	a[href="/territory.php?id=75509"],
 	a[href="placeholder"]
 ) {
 	pointer-events: none;
