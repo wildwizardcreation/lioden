@@ -1730,8 +1730,16 @@ center:has(form#frmGifting) {
 			position: relative;
 			overflow: hidden;
 
-			a p {
+			> a {
+				display: block;
 				position: absolute;
+				inset: 0;
+				padding: var(--small-padding);
+			}
+
+			> p {
+				position: absolute;
+				pointer-events: none;
 				font-size: small;
 				width: 100%;
 				margin: 0 !important;
@@ -1750,7 +1758,7 @@ center:has(form#frmGifting) {
 			&:hover {
 				transform: scale(1.04);
 
-				a p {
+				> p {
 					opacity: 1;
 					transform: translateY(0);
 				}
