@@ -6950,10 +6950,11 @@ center>#commentBox {
 	div {
 		padding: 5px 0px;
 
-		img {
+		img:not(.commentTag) {
 			display: inline-block;
-			margin: 3px 0px;
-			/* max-width: 23px; */
+/* 			margin: 3px 0px; */
+			max-width: 20px;
+			order: -1;
 		}
 	}
 
