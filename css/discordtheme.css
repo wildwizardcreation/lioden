@@ -144,7 +144,8 @@ https://emoji.gg/user/bet.official
 	--unsorted-cave-description: "TEST TEST TEST LALALALAAAAAAAAAAAAAAAAAAAAAAAAAA";
 
 	/* nesting */
-	--pregnant-cave-image: url("https://cdn.prod.website-files.com/5f9072399b2640f14d6a2bf4/648cef33984677d825ca2763_PortalArticleHeader_1800x720.png");
+	--pregnant-cave-image: url("https://wildwizardcreation.github.io/lioden/assets/ui/discord/bg/lock_pink.png");
+/* 	--pregnant-cave-image: url("https://cdn.prod.website-files.com/5f9072399b2640f14d6a2bf4/648cef33984677d825ca2763_PortalArticleHeader_1800x720.png"); */
 	--pregnant-cave-icon: url("https://cdn3.emoji.gg/emojis/423717-discord-heart.png");
 	--pregnant-cave-description: "TEST TEST TEST LALALALA";
 
@@ -159,13 +160,13 @@ https://emoji.gg/user/bet.official
 	--first-cave-icon: url("https://cdn3.emoji.gg/emojis/620166-discord-wumpussale.png");
 	--second-cave-image: url("https://cdn.prod.website-files.com/5f9072399b2640f14d6a2bf4/611be3897e514d7771a4a0e7_0_NMu3mta7hRrQas_X.png");
 	--second-cave-icon: url("https://cdn3.emoji.gg/emojis/7609-wumpus-coin.png");
-	--third-cave-image: url("https://cdn.prod.website-files.com/5f9072399b2640f14d6a2bf4/64121f8765e921a28f9a2b54_Discord%20HQ%20-%202-p-2600.png");
-	--third-cave-icon: url(" ");
-	--fourth-cave-image: url("");
+	--third-cave-image: url("https://wildwizardcreation.github.io/lioden/assets/ui/discord/bg/661451aab8852632e9dd7d8c_06_121423_discord_delivery_cycle3_trolly_1Website.png");
+	--third-cave-icon: url("");
+	--fourth-cave-image: url("https://wildwizardcreation.github.io/lioden/assets/ui/discord/bg/6660a79090f7f35de8735e0e_image2.png");
 	--fourth-cave-icon: none;
-	--fifth-cave-image: none;
+	--fifth-cave-image: url("https://wildwizardcreation.github.io/lioden/assets/ui/discord/bg/653701b4d9daff54305e0dcf_Discord-Policy-Hub-Header-0.png");
 	--fifth-cave-icon: url(" ");
-	--sixth-cave-image: url(" ");
+	--sixth-cave-image: url("https://wildwizardcreation.github.io/lioden/assets/ui/discord/bg/6631551c895bc91d1b753bc5_image1.png");
 	--sixth-cave-icon: url(" ");
 
 	/* unused */
@@ -7504,6 +7505,9 @@ a[href="/territory.php?id=425531"]::after {
 	a[href="/territory.php?id=610232"],
 	a[href="/territory.php?id=316000"],
 	a[href="/territory.php?id=328835"],
+	a[href="/territory.php?id=56343"],
+	a[href="/territory.php?id=95107"],
+	a[href="placeholder"],
 	a[href="placeholder"]
 ) {
 	pointer-events: none;
