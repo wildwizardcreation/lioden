@@ -3,6 +3,12 @@
     --sidebar-width: 300px;
     --main-width: 80%;
 
+
+    /* icons */
+
+    --den: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='1em' height='1em' viewBox='0 0 512 512'%3E%3Cpath fill='%23000' d='M346.951 24.582L299.193 72.34l-101.136-7.024l-40.97 80.737l68.688 25.35l37.153-19.936l8.511 15.861l-44.293 23.768l-79.7-29.416l-70.19 55.341l35.117 58.995l-.375.2l13.014 21.585l29.134 2.361l55.06-35.123l9.679 15.176l-60.16 38.377l-44.364-3.596l-18.23-30.234l-56.8 30.586l33.712 61.804l-33.713 40.735L18 444.177V494h170.62l-5.6-45.592a261 261 0 0 1-5.147-4.512c-4.186-3.761-5.89-5.444-8.027-7.484l-73.13 21.797l-21.339-20.484l12.467-12.985l13.777 13.225l73.068-21.78l3.784 3.667s4.24 4.09 9.216 8.636l37.797-37.248l8.133 79.54l6.3-93.444l10.364 28.387l6.281-45.112l3.14-3.091l-.29-.233l22.486-27.974l.465-.907l.188.096l11.453-14.248l14.03 11.277l-9.122 11.348l67.803 34.715l27.008-9.489l22.478 17.71l22.924-12.036l8.367 15.938l-33.262 17.46l-23.875-18.81l-24.964 8.772l-9.584-4.907l39.04 87.842L383.923 494H494v-28.512L462.713 478.2l-6.776-16.678L494 446.06V211.176l-23.438-26.463l-21.654-67.371l-33.547 32.666l-107.77-13.873l-28.019-29.096l12.967-12.486l23.629 24.539l92.867 11.953l31.442-30.615l-52.79-61.801zm27.53 177.74l34.177 41.428l28.863-6.56l-4.136-13.59l17.22-5.243l9.77 32.098l-58.543 13.307l-31.377-38.033l-33.086 19.853l-9.262-15.436z'%2F%3E%3C%2Fsvg%3E");
+
+
 }
 
 *, *::before, *::after {
@@ -144,283 +150,27 @@ div.portrait-box {
     }
 }
 
+.navbar-nav {
+    li {
+        --icon-size: 20px;
 
-/* timeline book
-   --------------------------------------------------------------------------
-   Click a date on the timeline and the book flips straight to that spread.
+        a[href*="territory"]::before {
+            --icon: var(--den);
 
-   How it works without labels/radios:
-   the timeline's checkboxes are treated as bits. The current position is the
-   XOR of the indexes (1, 2, 3 ...) of the ticked checkboxes. From any position,
-   ticking/unticking checkbox (current XOR target) lands exactly on target, so
-   each checkbox is moved (via calc) to sit over the date it would take you to.
+            content: " ";
+            display: inline-block;
+            margin-right: 20px;
+            height: var(--icon-size);
+            aspect-ratio: 1 / 1;
+            background-color: currentColor;
+            -webkit-mask-image: var(--icon);
+            mask-image: var(--icon);
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
 
-   Opening the book:
-   the book starts closed, showing the first leaf's .front (the cover). The
-   .open-book checkbox inside .pages sits invisibly over the cover; ticking it
-   flips the cover, so the first date opens on a full two-page spread
-   (cover's .back on the left, leaf 2's .front on the right). The timeline
-   stays hidden until the book is open. On the first spread, clicking the
-   left page unticks .open-book and closes the book again.
-
-   To add dates/pages:
-
-    Add a <span> to the timeline and a .page to .pages.
-    Set --spreads on .book to the number of dates.
-    You need one more .page than dates (the cover leaf).
-    Use enough checkboxes: Extra checkboxes are harmless because they hide themselves. 
-    The CSS goes up to 8 dates.
-
-   Checkboxes needed:  2 dates -> 1,  3-4 dates -> 3,  5-8 dates -> 7
-   -------------------------------------------------------------------------- 
-*/
-
-.book {
-  --spreads: 4;         /* number of dates on the timeline (.page leaves = this + 1) */
-  --leaves: calc(var(--spreads) + 1);
-  --flip-time: .7s;     /* how long a page turn takes */
-  --page-width: 500px;  /* each page is 2:3 (width:height) */
-  --tl-color: #999;     /* timeline line / idle dates */
-  --tl-active: #b5651d; /* current date */
-
-  /* 1 when that timeline checkbox is ticked (set by the :has rules below) */
-  --c1:0; --c2:0; --c3:0; --c4:0; --c5:0; --c6:0; --c7:0;
-
-  /* current position as three bits: XOR of the ticked checkboxes' indexes */
-  --p0: mod(var(--c1) + var(--c3) + var(--c5) + var(--c7), 2);
-  --p1: mod(var(--c2) + var(--c3) + var(--c6) + var(--c7), 2);
-  --p2: mod(var(--c4) + var(--c5) + var(--c6) + var(--c7), 2);
-  --pos: calc(var(--p0) + 2 * var(--p1) + 4 * var(--p2)); /* 0 = first date */
-
-  --open: 0;            /* 1 once the "open book" checkbox is ticked */
-
-  width:calc(var(--page-width) * 2);
+        }
+    }
 }
 
-.book:has(> .pages > .open-book:checked) { --open:1; }
-
-.book:has(> .timeline > input:nth-of-type(1):checked) { --c1:1; }
-.book:has(> .timeline > input:nth-of-type(2):checked) { --c2:1; }
-.book:has(> .timeline > input:nth-of-type(3):checked) { --c3:1; }
-.book:has(> .timeline > input:nth-of-type(4):checked) { --c4:1; }
-.book:has(> .timeline > input:nth-of-type(5):checked) { --c5:1; }
-.book:has(> .timeline > input:nth-of-type(6):checked) { --c6:1; }
-.book:has(> .timeline > input:nth-of-type(7):checked) { --c7:1; }
-
-/* hide line breaks inserted between the book's tags */
-.book > br,
-.timeline > br,
-.pages > br,
-.page > br {
-  display:none;
-}
-
-/* ---- the timeline ---- */
-
-.timeline {
-  position:relative;
-  display:grid;
-  grid-template-columns:repeat(var(--spreads), 1fr);
-  padding-top:22px;     /* room for the line and dots */
-  margin-bottom:16px;
-  transition:opacity var(--flip-time), visibility var(--flip-time);
-}
-
-/* the timeline only appears once the book is open */
-.book:not(:has(> .pages > .open-book:checked)) > .timeline {
-  opacity:0;
-  visibility:hidden;
-}
-
-/* the line, running from the first date's dot to the last */
-.timeline::before {
-  content:"";
-  position:absolute;
-  top:10px;
-  left:calc(50% / var(--spreads));
-  right:calc(50% / var(--spreads));
-  height:2px;
-  background:var(--tl-color);
-}
-
-/* "you are here" marker that slides along the line */
-.timeline::after {
-  content:"";
-  position:absolute;
-  top:11px;
-  left:calc((var(--pos) + .5) * 100% / var(--spreads));
-  width:18px;
-  height:18px;
-  translate:-50% -50%;
-  border:3px solid var(--tl-active);
-  border-radius:50%;
-  background:#fff;
-  transition:left var(--flip-time) ease-in-out;
-  z-index:1;
-}
-
-/* the dates / subtitles, in order */
-.timeline > span {
-  --cur: clamp(0, 1 - (var(--pos) - var(--s)) * (var(--pos) - var(--s)), 1); /* 1 on the current date */
-  --done: clamp(0, var(--pos) - var(--s) + 1, 1);                           /* 1 on current + earlier dates */
-  position:relative;
-  padding:0 4px;
-  text-align:center;
-  color:color-mix(in srgb, var(--tl-active) calc(var(--cur) * 100%), var(--tl-color));
-  font-weight:calc(400 + 300 * var(--cur));
-  transition:color var(--flip-time);
-}
-
-/* a dot on the line for each date, filled once reached */
-.timeline > span::before {
-  content:"";
-  position:absolute;
-  top:-17px;
-  left:50%;
-  width:10px;
-  height:10px;
-  translate:-50% 0;
-  border-radius:50%;
-  background:color-mix(in srgb, var(--tl-active) calc(var(--done) * 100%), var(--tl-color));
-}
-
-.timeline > span:nth-of-type(1) { --s:0; }
-.timeline > span:nth-of-type(2) { --s:1; }
-.timeline > span:nth-of-type(3) { --s:2; }
-.timeline > span:nth-of-type(4) { --s:3; }
-.timeline > span:nth-of-type(5) { --s:4; }
-.timeline > span:nth-of-type(6) { --s:5; }
-.timeline > span:nth-of-type(7) { --s:6; }
-.timeline > span:nth-of-type(8) { --s:7; }
-
-/* invisible click targets. Checkbox i sits over date (pos XOR i): the date
-   that toggling it leads to. Targets past the last date get zero width. */
-.timeline > input {
-  --slot: calc(
-      (var(--b0) + var(--p0) - 2 * var(--b0) * var(--p0))
-    + (var(--b1) + var(--p1) - 2 * var(--b1) * var(--p1)) * 2
-    + (var(--b2) + var(--p2) - 2 * var(--b2) * var(--p2)) * 4);
-  position:absolute;
-  top:0;
-  left:calc(var(--slot) * 100% / var(--spreads));
-  width:calc(100% / var(--spreads) * clamp(0, var(--spreads) - var(--slot), 1));
-  height:100%;
-  margin:0;
-  padding:0;
-  border:0;
-  -webkit-appearance:none;
-  appearance:none;
-  opacity:.0001;
-  cursor:pointer;
-  z-index:2;
-}
-
-/* each checkbox's index, as bits */
-.timeline > input:nth-of-type(1) { --b0:1; --b1:0; --b2:0; }
-.timeline > input:nth-of-type(2) { --b0:0; --b1:1; --b2:0; }
-.timeline > input:nth-of-type(3) { --b0:1; --b1:1; --b2:0; }
-.timeline > input:nth-of-type(4) { --b0:0; --b1:0; --b2:1; }
-.timeline > input:nth-of-type(5) { --b0:1; --b1:0; --b2:1; }
-.timeline > input:nth-of-type(6) { --b0:0; --b1:1; --b2:1; }
-.timeline > input:nth-of-type(7) { --b0:1; --b1:1; --b2:1; }
-
-/* ---- the pages ---- */
-
-.pages {
-  position:relative;
-  aspect-ratio:4 / 3;   /* two 2:3 pages side by side */
-  perspective:1200px;
-  transform-style:preserve-3d;
-  /* while closed, slide left so the cover sits in the middle */
-  translate:calc((var(--open) - 1) * 25%) 0;
-  transition:translate var(--flip-time) ease-in-out;
-}
-
-/* invisible "open book" click target over the cover. translateZ lifts it
-   above every leaf so it wins the click. Once open it moves over the left
-   page (inside of the cover) to close the book again, but only on the first
-   spread; on later dates it shrinks to zero width. */
-.pages > .open-book {
-  position:absolute;
-  top:0;
-  left:50%;
-  width:50%;
-  height:100%;
-  margin:0;
-  padding:0;
-  border:0;
-  -webkit-appearance:none;
-  appearance:none;
-  opacity:.0001;
-  cursor:pointer;
-  transform:translateZ(20px);
-}
-
-.pages > .open-book:checked {
-  left:0;
-  width:calc(50% * clamp(0, 1 - var(--pos), 1));
-}
-
-/* leaf number, used to stack leaves by real 3D depth
-   (z-index doesn't reliably order things inside a preserve-3d scene) */
-.pages > .page:nth-of-type(1) { --n:1; }
-.pages > .page:nth-of-type(2) { --n:2; }
-.pages > .page:nth-of-type(3) { --n:3; }
-.pages > .page:nth-of-type(4) { --n:4; }
-.pages > .page:nth-of-type(5) { --n:5; }
-.pages > .page:nth-of-type(6) { --n:6; }
-.pages > .page:nth-of-type(7) { --n:7; }
-.pages > .page:nth-of-type(8) { --n:8; }
-
-/* a leaf: .front shows on the right, .back shows on the left after it flips.
-   while closed nothing is flipped; once open, leaf 1 (the cover) is always
-   flipped and leaf n is flipped once the timeline is at date n-1 or later. */
-.page {
-  --flipped: clamp(0, var(--open) * (var(--pos) - var(--n) + 2), 1);
-  position:absolute;
-  top:0;
-  left:50%;
-  width:50%;
-  height:100%;
-  transform-origin:left center;
-  transform-style:preserve-3d;
-  /* unflipped: leaf 1 sits highest in the right-hand stack
-     flipped:   the newest leaf sits highest in the left-hand stack */
-  transform:
-    translateZ(calc(((1 - var(--flipped)) * (var(--leaves) - var(--n) + 1) + var(--flipped) * var(--n)) * 1px))
-    rotateY(calc(var(--flipped) * -180deg));
-  transition:transform var(--flip-time) ease-in-out;
-}
-
-.page > .front,
-.page > .back {
-  position:absolute;
-  inset:0;
-  padding:8px;
-  overflow:hidden;
-  border:1px solid #ccc;
-  -webkit-backface-visibility:hidden;
-  backface-visibility:hidden;
-}
-
-/* soft shading near the spine */
-.page > .front {
-  background:linear-gradient(to right, #e4e4e4, #fff 12%);
-}
-
-.page > .back {
-  background:linear-gradient(to left, #e4e4e4, #fff 12%);
-  transform:rotateY(180deg);
-}
-
-/* the cover (first leaf's .front) */
-.page > .front.cover {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:#f3e3c3;
-  border-color:#4a2a12;
-  background:linear-gradient(to right, #4a2a12, #6b3e1f 8%);
-}
