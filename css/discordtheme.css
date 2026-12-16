@@ -78,6 +78,8 @@ https://emoji.gg/user/bet.official
 
 :root {
 
+	--placeholder: url("https://upload.wikimedia.org/wikipedia/commons/3/37/Black_and_Magenta_Checkerboard.svg");
+
 	/* ------------------- utility vars ------------------- */
 	--blank: url("https://cdn3.emoji.gg/emojis/7352-blank.png");
 	--default-pfp: url(https://archive.org/download/discordprofilepictures/discordblue.png);
@@ -145,7 +147,6 @@ https://emoji.gg/user/bet.official
 
 	/* nesting */
 	--pregnant-cave-image: url("https://wildwizardcreation.github.io/lioden/assets/ui/discord/bg/lock_pink.png");
-/* 	--pregnant-cave-image: url("https://cdn.prod.website-files.com/5f9072399b2640f14d6a2bf4/648cef33984677d825ca2763_PortalArticleHeader_1800x720.png"); */
 	--pregnant-cave-icon: url("https://cdn3.emoji.gg/emojis/423717-discord-heart.png");
 	--pregnant-cave-description: "TEST TEST TEST LALALALA";
 
@@ -171,7 +172,7 @@ https://emoji.gg/user/bet.official
 
 	/* unused */
 	--unused-cave-image: url("https://sitebuilder.neocities.org/assets/lioden/invite_background_dark.png");
-	--unused-cave-icon: url("https://lioden.wildwizardcreation.com/assets/discord/invite_background_dark.png");
+	--unused-cave-icon: url(" ");
 
 
 	/* ------------------- mound customization ------------------- */
@@ -199,7 +200,7 @@ https://emoji.gg/user/bet.official
 
 	/* unused */
 	--unused-mound-image: url("https://sitebuilder.neocities.org/assets/lioden/invite_background_dark.png");
-	--unused-mound-icon: url("https://lioden.wildwizardcreation.com/assets/discord/invite_background_dark.png");
+	--unused-mound-icon: url(" ");
 
 
 	/* default colors */
@@ -227,12 +228,24 @@ https://emoji.gg/user/bet.official
 	--discord-notif-red: #eb3d47;
 	--discord-notif-yellow: #f0b132;
 
+
+	--discord-icon-idle: #abacb2;
+	/* true state: color-mix(in oklab,var(--neutral-23) 100%,var(--custom-theme-text-color,#000) var(--custom-theme-text-color-amount,0%)) */
+
+	--discord-icon-hover: #c5c6ca;
+	/* true state: color-mix(in oklab,var(--neutral-16) 100%,var(--custom-theme-text-color,#000) var(--custom-theme-text-color-amount,0%)) */
+
+	--discord-icon-active: #ffffff;
+	/* true state: color-mix(in oklab,var(--neutral-1) 100%,var(--custom-theme-text-color,#000) var(--custom-theme-text-color-amount,0%)) */
+
+
 	/* default badges */
 	--vip-badge: url("https://cdn3.emoji.gg/emojis/18822-2-level-boost.png");
 	--mod-badge: url("https://cdn3.emoji.gg/emojis/2731-certified-moderator.png");
 	--admin-badge: url("https://cdn3.emoji.gg/emojis/7871-discord-staff.png");
 	--artist-badge: url("https://sitebuilder.neocities.org/assets/lioden/artist_badge.png");
 	--new-member-badge: url("https://cdn3.emoji.gg/emojis/3884-newmember-chat.png");
+	--den-owner-badge: url("https://cdn3.emoji.gg/emojis/5590-server-owner.png");
 	
 	
   /* currently used as wizard's css dev badge.
@@ -241,15 +254,13 @@ https://emoji.gg/user/bet.official
 
 	/* default ui icons */
 	--invite-icon: url("https://cdn3.emoji.gg/emojis/9437-invite.png");
-	--pinned-icon: url("https://cdn3.emoji.gg/emojis/7896-pinned.png");
-	--pinned-white-icon: url("https://wildwizardcreation.github.io/lioden/assets/discord/pinned-white.png");
+	--pinned-icon: url("https://wildwizardcreation.github.io/discord-assets/icons/ui/pin.svg");
 	--settings-icon: url("https://cdn3.emoji.gg/emojis/2888-settings.png");
 	--reload-icon: url("https://cdn3.emoji.gg/emojis/8562-replay.png");
 	--emoji-icon: url("https://cdn3.emoji.gg/emojis/7354-emoji.png");
 	--options-icon: url("https://cdn3.emoji.gg/emojis/6375-more-options.png");
-	--send-icon: url("https://sitebuilder.neocities.org/assets/lioden/send-message-icon.png");
-	--notifcation-icon: url("https://cdn3.emoji.gg/emojis/7238-notification-settings.png");
-	--notification-white-icon: url("https://wildwizardcreation.github.io/lioden/assets/discord/notification-white.png");
+	--send-icon: url("https://wildwizardcreation.github.io/discord-assets/icons/ui/send-message.svg");
+	--notification-icon: url("https://wildwizardcreation.github.io/discord-assets/icons/ui/notification/bell.svg");
 	--dismiss-icon: url("https://cdn3.emoji.gg/emojis/8864-discord-clear-search.png");
 	--food-icon: url("https://cdn3.emoji.gg/emojis/2605-food-and-drinks.png");
 	--checkmark-icon: url("https://cdn3.emoji.gg/emojis/586735-checkmark.png");
@@ -269,6 +280,8 @@ https://emoji.gg/user/bet.official
 	--moderation-icon: url("https://cdn3.emoji.gg/emojis/4524-moderation-mobile.png");
 	--rocket-icon: url("https://cdn3.emoji.gg/emojis/2619-activities.png");
 	--info-icon: url("https://cdn3.emoji.gg/emojis/4260-info.png");
+	--bookmark-icon: url("https://wildwizardcreation.github.io/discord-assets/icons/ui/utility/bookmark.svg");
+	--bookmark-filled-icon: url("https://wildwizardcreation.github.io/discord-assets/icons/ui/utility/bookmark-filled.svg");
 
 	--stickers-animated-icon: url(https://cdn3.emoji.gg/emojis/67314-sticker-animation.gif);
 	--applications-animated-icon: url(https://cdn3.emoji.gg/emojis/48038-applications-gray.gif);
@@ -276,10 +289,18 @@ https://emoji.gg/user/bet.official
 	--applications-animated-icon: url(https://cdn3.emoji.gg/emojis/48038-applications-gray.gif);
 	--gift-animation-icon: url("https://cdn3.emoji.gg/emojis/3445-gift-animation.gif");
 
+	/* scale up slightly cause of the svg sizing */
+	--icon-size: 130%;
 
-	/* default misc icons */
+
+	/* default misc */
 	--paws-icon: url("https://cdn3.emoji.gg/emojis/8224-purple-paw-prints.png");
 	/* used for the "user icons" in the friends list */
+	--discord-invite-bg: url("https://wildwizardcreation.github.io/discord-assets/bg/invite_background_dark.png");
+
+	--breadcrumb-height: 45px;
+	--breadcrumb-gap: 14px;
+	--breadcrumb-icon-size: 25px;
 
 	/* pixel social media icons */
 	--twitch-icon: url("https://cdn3.emoji.gg/emojis/77281-twitch.png");
@@ -1111,152 +1132,35 @@ center:has(#player a[href*="compose"]) {
 }
 	
 /* fake username */
-.pinned-message > :nth-child(2) {
+.pinned-message > :not(br):nth-child(1 of :not(br)) {
 	&::before {
 		content: var(--player-name);
+		background: var(--dev-badge) no-repeat right;
+		background-size: 1em;
+		padding-right: calc(4px + 1em);
 		display: block;
 		font-size: 16px;
 		color: #efefef;
 		font-weight: bold;
 		margin-top: -2px;
 		margin-bottom: 6px;
+		width: fit-content;
 	}
 }
 
-
-/* -------------------- TESTING A TOGGLE CHECKBOX -------------------- */
-
-/* removed new messages alert */
+/* removed alerts */
 .alert.alert-danger:has(a[href="inbox.php"]),
 .alert.alert-danger:has(a[href*="forum"]),
 .alert.alert-success:has(img[src$="iconnews.png"]){
 	display: none !important;
 }
 
-input.alert-checkbox, input.pinned-check {
-	width: 25px;
-	height: 25px;
-	aspect-ratio: 1 / 1;
-	z-index: 1;
-	order: -999;
-	-webkit-appearance: none;
-	-moz-appearance: none;
-	outline: none !important;
-	border: none !important;
-	margin: 0;
-	margin-bottom: -45px;
-	margin-top: 12px;
-	margin-right: 14px;
-	background-size: cover;
-	display: block;
-	position: relative;
-	
-	&:hover {
-		cursor: pointer;
-	}
-}
-
-
-input.pinned-check {
-	background-image: var(--pinned-white-icon);
-
-	&:hover {
-		cursor: pointer;
-	}
-	
-	/* if checked (since we're switching "default" states. lionden doesn't allowed :checked in their html), show the 'pinned messages' tooltip */
-	&:checked:hover::after {
-		content: "Pinned Messages";
-		width: 130px;
-		top: 37px;
-		right: -45px;
-		display: block;
-		position: absolute;
-		height: 40px;
-		font-size: 13px;
-		background-color: var(--discord-light);
-		border: 1px solid var(--discord-border);
-		color: #f3f3f3;
-		font-weight: bold;
-		padding: 11px;
-		border-radius: 10px;
-		box-shadow: var(--discord-darkest) 0 5px 12px 0px;
-		animation: .05s ease-in-out 0s 1 tooltipHover;
-		z-index: 100;
-		line-height: 16px;
-	}
-
-	&::before {
-		content: " ";
-		position: absolute;
-		right: 0px;
-		bottom: 0px;
-		width: 15px;
-		aspect-ratio: 1/1;
-		border-radius: 100px;
-		border: 3px solid var(--discord-dark);
-		background-color: var(--discord-notif-red);
-		z-index: 50;
-	}
-
-	&:checked {
-		background-image: var(--pinned-icon);
-	}
-}
-
-input.alert-checkbox {
-	/* margin-right: auto; */
-	float: left;
-	margin-left: auto;
-	background-image: var(--notifcation-icon);
-
-	&:not(:checked):hover::after {
-		content: "Alerts";
-		width: auto;
-		top: 37px;
-		right: -17px;
-		display: block;
-		position: absolute;
-		height: 40px;
-		font-size: 13px;
-		background-color: var(--discord-light);
-		border: 1px solid var(--discord-border);
-		color: #f3f3f3;
-		font-weight: bold;
-		padding: 11px 14px;
-		border-radius: 10px;
-		box-shadow: var(--discord-darkest) 0 5px 12px 0px;
-		animation: .05s ease-in-out 0s 1 tooltipHover;
-		z-index: 100;
-		line-height: 16px;
-	}
-
-	&:checked {
-		background-image: var(--notification-white-icon);
-	}
-}
-
-/* "unread" red circle for icons */
-#pageContainer:has(> .alert, > center > .alert, > div[style="text-align: left;"] > .alert) 
-.alert-checkbox::before, input.pinned-check::before {
-	content: " ";
-	position: absolute;
-	right: 0px;
-	bottom: 0px;
-	width: 14px;
-	aspect-ratio: 1 / 1;
-	border-radius: 100px;
-	border: 3px solid var(--discord-dark);
-	background-color: var(--discord-notif-red);
-	z-index: 2;
-}
 
 #pageContainer:has(.alert-checkbox:checked) {
 	.alert {
 		display: inline-flex;
 	}
 }
-
 
 /* ---------------- alert styling, reordering, etc ---------------- */
 
@@ -2334,13 +2238,14 @@ center:has(.custom-table-bg) table.table:has(form#frmGifting) {
 	border: 1px solid #2a2a2e;
 	color: #8c8d94;
 	width: 100%;
+	height: var(--breadcrumb-height);
 	position: relative;
 	display: flex;
 	justify-content: space-between;
 	align-content: center;
 	align-items: center;
 	margin-bottom: 10px;
-
+	padding: 8px var(--breadcrumb-gap);
 
 	>.active,
 	li+li:before,
@@ -2375,54 +2280,218 @@ center:has(.custom-table-bg) table.table:has(form#frmGifting) {
 	min-width: 0;
 }
 
-#pageContainer:has(.alert-checkbox, .pinned-check) {
-	>div.floatright {
-		margin-right: 65px !important;
-	}
-}
-
-#pageContainer:has(.alert-checkbox):has(.pinned-check){
-	>div.floatright {
-		margin-right: 125px !important;
-	}
-}
-
-#pageContainer>div.floatright {
-	display: inline-block;
+.custom-breadcrumb {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--breadcrumb-gap);
 	order: -999;
-	width: 100% !important;
-	float: none;
 	position: relative;
-	z-index: 1;
-	margin: 5px !important;
-	margin-bottom: -45px !important;
-	margin-left: auto !important;
-	text-align: right;
-	position: static;
-
-	form[method="post"] {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
+	z-index: 100;
+	width: 100%;
+	height: var(--breadcrumb-height);
+	margin-bottom: calc(var(--breadcrumb-height) * -1);
+	padding-right: var(--breadcrumb-gap);
+	pointer-events: none;
 
 	input {
-		/* padding: 6px 15px; */
-		background-image: var(--heart-icon);
-		background-size: contain;
-		background-repeat: no-repeat;
-		background-position: left;
-		border: 6px solid var(--discord-blurple);
-		height: 32px;
-		vertical-align: middle;
+		pointer-events: auto;
+	}
+}
+
+/* refactored checkboxes w/ svgs instead! */
+
+/* input bg -> notif dot */
+/* ::before -> svg icon w/ changing color states */
+/* :: after -> tooltip */
+
+input.alert-checkbox, input.pinned-check {
+	--checkbox-icon: none;
+	--tooltip-text: " ";
+	--icon-color: var(--discord-icon-idle);
+	
+	--has-notif: 0;
+
+	/* notif dot stuff */
+	--dot-color: transparent;
+	--dot-radius: 4px;
+	--dot-margin: 3px;
+	--dot-cutout: calc(var(--has-notif) * (var(--dot-radius) + var(--dot-margin)));
+	--dot-position: calc(100% - 7px) calc(100% - 7px);
+	--dot-shape: circle at var(--dot-position);
+
+
+	appearance: none;
+	position: relative;
+	display: block;
+	flex: none;
+	width: 25px;
+	height: 25px;
+	margin: 0;
+	z-index: 999;
+	border: none !important;
+	outline: none !important;
+	cursor: pointer;
+	background: radial-gradient(var(--dot-shape),
+		var(--dot-color) var(--dot-radius), transparent calc(var(--dot-radius) + .5px));
+
+	/* icon */
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-color: var(--icon-color);
+		transition: background-color .1s ease;
+
+		mask:
+			/* the actual icon */
+			var(--checkbox-icon) center / var(--icon-size) no-repeat, 
+			/* circle around dot */
+			radial-gradient(var(--dot-shape),
+				transparent var(--dot-cutout), #000 calc(var(--dot-cutout) + .5px));
+		mask-composite: intersect;
+	}
+
+	/* tooltip */
+	&::after {
+		content: var(--tooltip-text);
+		display: none;
+		position: absolute;
+		top: 37px;
+		left: 50%;
+		translate: -50% 0;
+		width: max-content;
+		padding: 11px 14px;
+		font-size: 13px;
+		font-weight: bold;
+		/* line-height: 16px; */
+		color: #f3f3f3;
+		background-color: var(--discord-light);
+		border: 1px solid var(--discord-border);
+		border-radius: 10px;
+		box-shadow: var(--discord-darkest) 0 5px 12px 0px;
+		animation: .05s ease-in-out 0s 1 tooltipHover;
+		z-index: 999;
+	}
+
+	&:hover {
+		--icon-color: var(--discord-icon-hover);
+	}
+}
+
+/* alerts bell: "open" = checked */
+input.alert-checkbox {
+	--checkbox-icon: var(--notification-icon);
+	--tooltip-text: "Alerts";
+	opacity: .5;
+  	pointer-events: none;
+
+	&:checked {
+		--icon-color: var(--discord-icon-active);
+	}
+
+	&:not(:checked):hover::after {
+		display: block;
+	}
+}
+
+/* pinned: states are flipped (lioden won't let us set :checked in the html), so "open" = unchecked */
+input.pinned-check {
+	--checkbox-icon: var(--pinned-icon);
+	--tooltip-text: "Pinned Messages";
+
+	&:not(:checked) {
+		--icon-color: var(--discord-icon-active);
+	}
+
+	&:checked:hover::after {
+		display: block;
+	}
+}
+
+/* notif dot: always on pinned, on the bell only when there's alerts */
+#pageContainer:has(
+	> .alert, > center > .alert, 
+	> div[style="text-align: left;"] > .alert) 
+	
+	input.alert-checkbox {
+	--has-notif: 1;
+	--dot-color: var(--discord-notif-red);
+
+	opacity: 1 !important;
+  	pointer-events: auto !important;
+}
+
+input.pinned-check {
+	--has-notif: 1;
+	--dot-color: var(--discord-notif-red);
+}
+
+
+/* bookmark button */
+#pageContainer:has(input[name="bookmark"])>div.floatright:nth-of-type(1) {
+	--tooltip-text: "Bookmark";
+	--icon-color: var(--discord-icon-idle);
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-end;
+	order: -999;
+	width: 100% !important;
+	height: var(--breadcrumb-height);
+	z-index: 1;
+	margin: 0 !important;
+	padding: 0;
+	margin-bottom: calc(-1 * var(--breadcrumb-height)) !important;
+	padding-right: calc(calc(var(--breadcrumb-icon-size) * 2) + calc(var(--breadcrumb-gap) * 3) + 1px);
+	position: relative;
+
+	form[method="post"] {
+		width: var(--breadcrumb-icon-size);
+		aspect-ratio: 1 / 1;
+		display: flex;
+        align-items: center;
+        justify-content: center;
+
+		input[type="submit"] {
+			font-size: 0px;
+		}
+	}
+
+	input {
+		mask-image: var(--bookmark-icon);
+		mask-size: contain;
+		mask-repeat: no-repeat;
+		mask-position: center;
+		background-color: var(--icon-color);
+		
+		height: 100%;
+		width: 100%;
 		padding: 0;
 		margin: 0;
-		padding-left: 25px;
 		float: none;
 
 		&:hover {
-			border-color: var(--discord-dark-blurple);
+			--icon-color: var(--discord-notif-yellow);
 		}
+	}
+}
+
+/* fake bookmarked icon */
+#pageContainer:not(:has(input[name="bookmark"])) {
+	.breadcrumb::after {
+		content: " ";
+		display: block;
+		width: 25px;
+		height: 25px;
+
+		margin-right: calc(calc(var(--breadcrumb-icon-size) * 2) + calc(var(--breadcrumb-gap) * 2)); 
+
+		mask-image: var(--bookmark-filled-icon);
+		mask-size: contain;
+		mask-repeat: no-repeat;
+		mask-position: center;
+		background-color: var(--discord-notif-yellow);
 	}
 }
 
@@ -3075,19 +3144,28 @@ a.btn.button {
 			white-space: nowrap;
 			overflow: hidden;
 			text-overflow: ellipsis;
-
-
-
+			position: relative;
 
 
 			img {
 				display: block;
 				position: relative;
+				z-index: 1;
 				object-fit: cover;
 				margin-left: -19px;
 				margin-bottom: 1em;
 				width: calc(100% + 20px) !important;
 				height: 100% !important;
+				min-height: 74px;
+				aspect-ratio: 15 / 8;
+
+				/* fallback background */
+				&::after {
+					content: "";
+					position: absolute;
+					inset: 0;
+					background: var(--discord-invite-bg) center / cover no-repeat;
+				}
 			}
 		}
 	}
@@ -6662,6 +6740,9 @@ center>div.row:has(a[href*="stud_requests"]) {
 	}
 
 	div.col {
+		--icon: var(--placeholder);
+		--icon-color: var(--discord-icon-idle);
+
 		min-width: 25%;
 		padding: 0;
 		margin: 0;
@@ -6694,24 +6775,30 @@ center>div.row:has(a[href*="stud_requests"]) {
 			background-size: contain;
 			background-repeat: no-repeat;
 			margin-right: 10px;
+
+			mask-image: var(--icon);
+			mask-size: contain;
+			mask-repeat: no-repeat;
+			mask-position: center;
+			background-color: var(--icon-color);
 		}
 	}
 
 	a[href^="/stud_requests"] {
 		div::before {
-			background-image: var(--insights-icon);
+			--icon: var(--insights-icon);
 		}
 	}
 
 	a[href^="/userlog"] {
 		div::before {
-			background-image: var(--log-icon);
+			--icon: var(--log-icon);
 		}
 	}
 
 	a[href^="/attacks"] {
 		div::before {
-			background-image: var(--activity-icon);
+			--icon: var(--activity-icon);
 		}
 	}
 
@@ -6980,10 +7067,33 @@ center>#commentBox {
 	border-radius: 100% !important;
 }
 
-.commentText {
-	display: flex;
-	flex-direction: column-reverse;
-	justify-content: flex-end;
+/* message body is plain inline flow so emotes sit in the text where they were typed.
+   the "by name on date" header is lifted out of flow and pinned to the top instead
+   of being flipped up there with column-reverse */
+.comment .commentText {
+	/* height of the name/badge row. bump this if the header ever overlaps the text */
+	--comment-header-height: 22px;
+
+	display: block;
+	position: relative;
+	padding-top: calc(5px + var(--comment-header-height) + 2px);
+}
+
+.commentText > small.text-muted {
+	position: absolute;
+	top: 5px;
+	left: 0;
+}
+
+/* the site's <br> right before the header would leave an empty line at the bottom */
+.commentText > br:has(+ small.text-muted) {
+	display: none;
+}
+
+/* on-site emotes (<img src="//static.lioden.com/images/emotes/...">) */
+.commentText > img {
+	vertical-align: middle;
+	max-height: 22px;
 }
 
 small.text-muted {
@@ -6993,7 +7103,6 @@ small.text-muted {
 	align-items: center;
 /* 	justify-content: center; */
 	gap: 6px;
-/*! background: linear-gradient(to right, #e63946 2ch, #222222 2ch); */ /*! -webkit-background-clip: text; */ /*! background-clip: text; */ /*! color: transparent; */
 
 	position: relative;
 	width: fit-content;
@@ -7424,36 +7533,122 @@ span.s-chat-message_content>a:hover {
 	padding-left: 5px;
 }
 
+/* comment box badges as a whole. 
+trying to move "specific" ones to background-image vars to keep things clean */
 
-/* wizard is a special boy */
+.commentText .text-muted {
 
-#player>tbody tr+tr.right:has(a[href$="414436"]) {
-	.center.h3::after {
-		background-image: var(--dev-badge);
+	/* for covering the "by" text */
+	--badge-spacer: calc(-3ch + -5px);
+
+	/* one slot per badge type. slot order = display order */
+	--badge-1: none;  --has-1: 0;  --tip-1: "";	/* 2026 snuhmas */
+	--badge-2: none;  --has-2: 0;  --tip-2: "";	/* placeholder! */
+	--badge-3: none;  --has-3: 0;  --tip-3: "";	/* placeholder! */
+	--badge-owner: none;  --has-owner: 0; /* owner badge! */
+	--badge-wizard: none;  --has-wizard: 0; /* wizard badge! */
+
+	--tip-hover: none;
+
+	--badge-size: 20px;
+	--badge-gap: 4px;
+	--badge-step: calc(var(--badge-size) + var(--badge-gap));
+	/* *reinventing the wheel* "there's gotta be an easier way to do this!!" */
+	--badge-count: calc(var(--has-1) + var(--has-2) + var(--has-3) + var(--has-owner) + var(--has-wizard));
+	--has-badges: min(var(--badge-count), 1);
+	/* for spacing between the badges and the comment date */
+	--badge-trail: 4px;
+
+	/* the badge strip */
+	--total-badge-width: calc(var(--badge-count) * var(--badge-step) - var(--badge-gap) + var(--has-badges) * var(--badge-trail));
+
+	pointer-events: none;
+
+	& a {
+		pointer-events: auto;
+	}
+
+	&::after {
+		display: inline-block;
+		content: " ";
+		/* n badges + (n-1) gaps. 0 badges gives a negative number, which the browser clamps to 0 */
+		width: var(--total-badge-width);
+		height: calc(var(--has-badges) * var(--badge-size));
+		margin-right: var(--badge-spacer);
+		z-index: 1;
+		/* *reinventing the wheel* "there's gotta be an easier way to do this!!" */
+		background-image:
+			var(--badge-1),
+			var(--badge-2),
+			var(--badge-3),
+			var(--badge-wizard),
+			var(--badge-owner);
+		background-color: inherit;
+		background-size: var(--badge-size) var(--badge-size);
+		background-repeat: no-repeat;
+		/* each layer starts after however many active badges come before it */
+		background-position:
+			0 center,
+			calc(var(--has-1) * var(--badge-step)) center,
+			calc((var(--has-1) + var(--has-2)) * var(--badge-step)) center,
+			calc((var(--has-1) + var(--has-2) + var(--has-3)) * var(--badge-step)) center,
+			calc((var(--has-1) + var(--has-2) + var(--has-3) + var(--has-wizard)) * var(--badge-step)) center;
+		pointer-events: var(--tip-hover);
+		cursor: pointer;
+		order: -1;
+		anchor-name: --badge-strip;
+	}
+
+	&::before {
+		display: flex;
+		position: absolute;
+		order: -1;
+		/* putting all potential tooltips on their own lines for now.
+		note to self: remember to add \A to the end of tips to actually make the newlines kick in */
+		content: var(--tip-1) var(--tip-2) var(--tip-3);
+		white-space: pre-line;
+		text-align: center;
+		justify-content: center;
+		align-items: center;
+		right: 50px;
+		bottom: calc(100% + 5px);
+		opacity: 0;
+		pointer-events: none;
+		min-height: 35px;
+		font-size: 12px;
+		background-color: var(--discord-light);
+		border: 1px solid var(--discord-border);
+		color: #f3f3f3;
+		padding: 5px 10px;
+		border-radius: 10px;
+		width: max-content;
+		z-index: 999;
+
+		/* need to add this to the rest of the damn sheet l8er sighhhh */
+		@supports (anchor-name: --a) {
+			right: auto;
+			position-anchor: --badge-strip;
+			left: calc(anchor(left) + (var(--total-badge-width) - var(--badge-trail)) / 2);
+			translate: -50% 0;
+		}
+	}
+
+	/* ignores link hovers while still allowing the after's tooltip :3 */
+	&:not(:has(a:hover)):hover::before {
+		opacity: 1;
+		animation: 0.15s ease-out forwards tooltipHover;
+	}
+
+}
+
+
+/* owner badge (+ general owner stuff eventually?)*/
+#pageContainer:has(div.dynastylist > a[href="/achievements.php?id=414436"]) {
+	.commentText .text-muted:has(a[href="/territory.php?id=414436"]) {
+		--badge-owner: var(--den-owner-badge);
+		--has-owner: 1;
 	}
 }
-
-a[href="/territory.php?id=414436"]::after,
-a[href="/territory.php?id=425531"]::after {
-	content: " ";
-	display: inline-block;
-	height: 14px;
-	position: relative;
-	width: auto;
-	aspect-ratio: 1 / 1;
-	vertical-align: baseline;
-	background-size: cover;
-	margin: 0 5px;
-	background-image: var(--dev-badge);
-	margin-bottom: -2px;
-}
-
-.comment small.text-muted>a[href="/territory.php?id=414436"],
-.comment small.text-muted>a[href="/territory.php?id=425531"] {
-	color: #81aecf;
-}
-
-
 
 /* December 2026!!  */
 /* thank you for all the support! :D */
@@ -7530,55 +7725,49 @@ a[href="/territory.php?id=425531"]::after {
 	a[href="/territory.php?id=589235"],
 	a[href="/territory.php?id=476794"],
 	a[href="/territory.php?id=20920"],
+	a[href="/territory.php?id=554834"],
 	a[href="placeholder"]
 ) {
-	pointer-events: none;
 
-	& a {
-		pointer-events: auto;
+	--badge-1: var(--gifting-icon);
+	--has-1: 1;
+	--tip-1: "Merry Snuhmas 2026!\A";
+	--tip-hover: auto;
+}
+
+.commentText .text-muted:has(
+	a[href="/territory.php?id=554834"]
+) {
+	--badge-2: var(--artist-badge);
+	--has-2: 1;
+	--tip-2: "Placeholder tooltip!\A";
+	--tip-hover: auto;
+}
+
+.commentText .text-muted:has(
+	a[href="/territory.php?id=554834"]
+) {
+	--badge-3: var(--new-member-badge);
+	--has-3: 1;
+}
+
+
+/* wizard is a special boy */
+
+#player>tbody tr+tr.right:has(a[href$="414436"]) {
+	.center.h3::after {
+		background-image: var(--dev-badge);
 	}
+}
 
-	&::after {
-		display: inline-block;
-		content: " ";
-		width: 20px;
-		height: 20px;
-		margin-right: calc(-2ch + -8px);
-		z-index: 1;
-		background-image: var(--gifting-icon);
-		background-size: contain;
-		background-repeat: no-repeat;
-		pointer-events: auto;
-		cursor: pointer;
-		order: -1;
-	}
+.comment small.text-muted:has(
+	a[href="/territory.php?id=414436"],	/* wizard */
+	a[href="/territory.php?id=425531"]) { /* wizard side acc */
+		--badge-wizard: var(--dev-badge);
+		--has-wizard: 1;
 
-	&::before {
-		position: absolute;
-		order: -1;
-		content: "Merry Snuhmas 2026!";
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		right: 50px;
-		top: -40px;
-		opacity: 0;
-		pointer-events: none;
-		height: 35px;
-		font-size: 12px;
-		background-color: var(--discord-light);
-		border: 1px solid var(--discord-border);
-		color: #f3f3f3;
-		padding: 5px 10px;
-		border-radius: 10px;
-		width: max-content;
-		z-index: 999;
-	}
-
-	/* ignores link hovers while still allowing the after :3 */
-	&:not(:has(a:hover)):hover::before {
-		opacity: 1;
-		animation: 0.15s ease-out forwards tooltipHover;
+	a {
+		color: #81aecf
 	}
 }
 
