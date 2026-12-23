@@ -49,6 +49,8 @@ body {
         left: 30px;
         min-height: 1em;
         width: fit-content;
+        z-index: 100;
+        background: #0009;
         
         a {
             color: white;
@@ -77,13 +79,13 @@ div.bg-credit {
 }
 
 #pageContainer {
-/*     .featured-lion ~ br {
-    	display: none;
-	} */
     
-/*     .featured-lion ~ p {
-        display: block;
-    } */
+    hr, h1, h2, h3, h4, h5 {
+        &+ br {
+            display: none;
+        }
+    }
+    
 }
 
 .featured-lion p {
@@ -105,6 +107,16 @@ div.bg-credit {
 
 .lionImage.featured-lion:has(.lion-image-block) {
     img[src="//static.lioden.com/images/cave/default.png"] {
+        display: none;
+    }
+}
+
+#pride {
+    tr:has(+ tr td[colspan="5"]) {
+        display: none;
+    }
+    
+    tr:has(td[colspan="5"]) {
         display: none;
     }
 }
@@ -159,15 +171,6 @@ body:has(#pageContainer table#pride a[href$="cid=351831"]) {
     --bg-image: url("https://cdnb.artstation.com/p/assets/images/images/005/541/057/large/jb-casacop-paint02.jpg");
     --cave-image: url("https://i.pinimg.com/736x/e3/ec/d3/e3ecd3191d2e0918f5fb5349fbd85e1c.jpg");
     
-    hr + br {
-        display: none;
-    }
-    
-    h1,h2,h3,h4,h5 {
-        &+ br {
-            display: none;
-        }
-    }
 }
 
 /* ------- Divinity Pool // Projects ------- */
@@ -186,4 +189,17 @@ body:has(#pageContainer table#pride a[href$="cid=471131"]) {
    		background-size: 170%;
         background-position: center 20%;
     }
+}
+
+
+/* ------- Shrouded Grotto // Muties ------- */
+/* cid=416200 */
+
+body:has(#pageContainer table#pride a[href$="cid=416200"]) {
+    --bg-image: url("https://cdna.artstation.com/p/assets/images/images/013/430/072/large/valentin-oana-cyclops-arena2.jpg");
+/*     --cave-image: url("https://i.pinimg.com/736x/e3/ec/d3/e3ecd3191d2e0918f5fb5349fbd85e1c.jpg"); */
+    
+    background-size: 140%;
+    background-position: top right;
+    
 }
