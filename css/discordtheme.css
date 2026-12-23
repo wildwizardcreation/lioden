@@ -904,7 +904,7 @@ div.pinned-message {
 		margin-bottom: 10px;
 	}
 
-	li + br + code {
+	li pre {
 		white-space: pre-line;
         display: inline-block;
         width: 80%;
@@ -927,6 +927,7 @@ div.pinned-message {
 	}
 
 	li img {
+		display: block;
 		width: 80%;
 	}
 }
