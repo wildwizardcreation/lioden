@@ -39,6 +39,13 @@ body {
     background-position: top center;
     background-size: cover;
     background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.featured-lion p {
+    background: #0009;
+    padding: 10px;
+    margin: 0 !important;;
 }
 
 .lionImage.featured-lion {
@@ -53,9 +60,7 @@ body {
 }
 
 .lionImage.featured-lion:has(.lion-image-block) {
-
-
-    >img[src="//static.lioden.com/images/cave/default.png"] {
+    img[src="//static.lioden.com/images/cave/default.png"] {
         display: none;
     }
 }
@@ -68,6 +73,8 @@ body:has(#pageContainer table#pride a[href$="cid=352756"]) {
     --cave-image: url("https://cdna.artstation.com/p/assets/images/images/054/395/108/large/roan-larsen-forestgrottoartstation.jpg");
     --bg-image: url("https://cdnb.artstation.com/p/assets/images/images/023/492/419/4k/brian-bellamy-redo.jpg");
     
+    background-size: 160%;
+    background-position: center left;
     
     .lionImage.featured-lion {
         
@@ -79,16 +86,14 @@ body:has(#pageContainer table#pride a[href$="cid=352756"]) {
 /* ------- Mossy Nook // Prides and Joys ------- */
 /* cid=340759 */
 
-#pageContainer:has(tbody>tr>th>a[href$="cid=340759"]) {
-    .lionImage.featured-lion {
-        img[src$="cave/default.png"] {
-            content: url("https://cdnb.artstation.com/p/assets/images/images/002/637/633/large/jared-sobotta-cave-screenshot-09.jpg");
-            height: 110% !important;
-            max-width: unset !important;
-            width: auto;
-            left: -15%;
-            
-        }
+body:has(#pageContainer table#pride a[href$="cid=340759"]) {
+    --bg-image: url("https://cdnb.artstation.com/p/assets/images/images/002/637/633/large/jared-sobotta-cave-screenshot-09.jpg");
+    background-size: 125%;
+    
+    .featured-lion {
+/*         background: transparent;
+        background-size: 150%;
+        background-position: top center; */
     }
 }
 
@@ -99,13 +104,8 @@ body:has(#pageContainer table#pride a[href$="cid=352756"]) {
 body:has(#pageContainer table#pride a[href$="cid=374800"]) {
 /*     --bg-image: url("https://i.pinimg.com/736x/e3/ec/d3/e3ecd3191d2e0918f5fb5349fbd85e1c.jpg"); */
     --cave-image: url("https://i.pinimg.com/736x/e3/ec/d3/e3ecd3191d2e0918f5fb5349fbd85e1c.jpg");
-    .lionImage.featured-lion {
-        
-        >img {
-            display: none;
-        }
 
-    }
+    
 }
 
 /* ------- Waterfall Cavern // Main Pride ------- */
@@ -118,27 +118,13 @@ body:has(#pageContainer table#pride a[href$="cid=471131"]) {
     --bg-image: url("https://cdnb.artstation.com/p/assets/images/images/082/154/243/large/vasily-provotorov-cam-screen-hole-0049.jpg");
     --cave-image: url("https://cdnb.artstation.com/p/assets/images/images/082/154/233/large/vasily-provotorov-cam-screen-hole-0043.jpg");
     
-    &::before {
-        content: "";
-        position: fixed;
-        inset: -30px 0;
-        background: var(--bg-image) no-repeat;
-        background-size: cover;
-		background-position-x: 65%;
-        z-index: -1;
-    }
-    
-    background: black !important;
+
+    background-size: 140%;
+    background-position: 60% 40%;
     
     
-    .lionImage.featured-lion {
+    .featured-lion {
    		background-size: 170%;
         background-position: center 20%;
-        
-        
-        >img {
-            display: none;
-        }
-
     }
 }
