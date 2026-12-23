@@ -860,7 +860,7 @@ div.pinned-box {
 	border: 1px solid var(--discord-border);
 	padding: 11px;
 	border-radius: 10px;
-	box-shadow: var(--discord-darkest)ad 0 5px 12px 0px;
+	box-shadow: var(--discord-darkest) 0 5px 12px 0px;
 	animation: .05s ease-in-out 0s 1 tooltipHover;
 	border: 1px solid var(--discord-border);
 	margin-bottom: 5px;
@@ -902,6 +902,56 @@ div.pinned-message {
 
 	p, h1, h2, h3, h4, h5, span.small:not(p>span) {
 		margin-bottom: 10px;
+	}
+}
+
+div.pinned-message div[class^="images-"] {
+
+}
+
+div.pinned-message div.images-3 {
+	display: flex;
+	flex-direction: row;
+	gap: 5px;
+
+	>div {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		width: 33.3%;
+	}
+}
+
+div.pinned-message div.rlc {
+	margin-bottom: 10px;
+
+	a {
+		display: inline-block;
+	}
+
+	p, span {
+		margin: 0 !important;
+	}
+
+	div.links {
+		display: flex;
+		flex-direction: row;
+
+		a:nth-of-type(1) {
+			order: 1;
+		}
+
+		a:nth-last-of-type(1) {
+			order: 3;
+		}
+
+		&::after {
+			display: inline-block;
+			content: " | ";
+			margin: 0 4px;
+			order: 2;
+		}
 	}
 }
 
