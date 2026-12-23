@@ -161,13 +161,13 @@ https://emoji.gg/user/bet.official
 	--first-cave-icon: url("https://cdn3.emoji.gg/emojis/620166-discord-wumpussale.png");
 	--second-cave-image: url("https://cdn.prod.website-files.com/5f9072399b2640f14d6a2bf4/611be3897e514d7771a4a0e7_0_NMu3mta7hRrQas_X.png");
 	--second-cave-icon: url("https://cdn3.emoji.gg/emojis/7609-wumpus-coin.png");
-	--third-cave-image: url("https://wildwizardcreation.github.io/lioden/assets/ui/discord/bg/661451aab8852632e9dd7d8c_06_121423_discord_delivery_cycle3_trolly_1Website.png");
+	--third-cave-image: url("https://wildwizardcreation.github.io/discord-assets/bg/661451aab8852632e9dd7d8c_06_121423_discord_delivery_cycle3_trolly_1Website.png");
 	--third-cave-icon: url("");
-	--fourth-cave-image: url("https://wildwizardcreation.github.io/lioden/assets/ui/discord/bg/6660a79090f7f35de8735e0e_image2.png");
+	--fourth-cave-image: url("https://wildwizardcreation.github.io/discord-assets/bg/6660a79090f7f35de8735e0e_image2.png");
 	--fourth-cave-icon: none;
-	--fifth-cave-image: url("https://wildwizardcreation.github.io/lioden/assets/ui/discord/bg/653701b4d9daff54305e0dcf_Discord-Policy-Hub-Header-0.png");
+	--fifth-cave-image: url("https://wildwizardcreation.github.io/discord-assets/bg/653701b4d9daff54305e0dcf_Discord-Policy-Hub-Header-0.png");
 	--fifth-cave-icon: url(" ");
-	--sixth-cave-image: url("https://wildwizardcreation.github.io/lioden/assets/ui/discord/bg/6631551c895bc91d1b753bc5_image1.png");
+	--sixth-cave-image: url("https://wildwizardcreation.github.io/discord-assets/bg/6631551c895bc91d1b753bc5_image1.png");
 	--sixth-cave-icon: url(" ");
 
 	/* unused */
@@ -711,11 +711,7 @@ body {
 	align-content: space-between;
 	justify-content: space-between;
 	align-items: stretch;
-	
-	
-	
-
-
+	padding-bottom: 0;
 
 	>h1 {
 		display: none;
@@ -3806,7 +3802,7 @@ div.cave-grid:first-letter {
 	height: auto;
 	position: relative;
 	flex-wrap: wrap;
-	margin-bottom: 30px;
+	/* margin-bottom: 30px; */
 }
 
 #fraMoundList:not(:has(>div)) {
@@ -3874,6 +3870,7 @@ div.col-md-3.col-xs-4.center img {
 	background-repeat: no-repeat;
 	content: var(--blank);
 	color: transparent;
+	z-index: 1;
 }
 
 /* ------------------- cave header images ------------------- */
@@ -3881,7 +3878,7 @@ div.col-md-3.col-xs-4.center img {
 /* unsorted */
 
 div.col-md-4.col-xs-6.center img[src$="caveunused.jpg"] {
-		content: var(--unused-cave-image);
+	content: var(--unused-cave-image);
 }
 
 /* unsorted */
@@ -4213,45 +4210,49 @@ div.col-md-4.col-xs-6.center>a[href^="lionoverview.php"] {
 	flex-direction: row;
 	margin-bottom: 20px;
 
-	div:nth-child(1)>a[href^="cave.php?"] {
+	div.cave-grid::after {
+		content: " ";
+        display: block;
+        width: 100%;
+        height: 8em;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: var(--default-cave-image);
+		background-size: cover;
+		z-index: 0;
+	}
 
+	--cave-image: var(--default-cave-image);
+
+	div>a[href^="cave.php?"] {
 		img {
-			background-image: var(--first-cave-image), var(--default-cave-image);
+			background-image: var(--cave-image);
 		}
+	}
+
+	div:nth-child(1)>a[href^="cave.php?"] {
+		--cave-image: var(--first-cave-image);
 	}
 
 	div:nth-child(2)>a[href^="cave.php?"] {
-
-		img {
-			background-image: var(--second-cave-image), var(--default-cave-image);
-		}
+		--cave-image: var(--second-cave-image);
 	}
 
 	div:nth-child(3)>a[href^="cave.php?"] {
-		img {
-			background-image: var(--third-cave-image), var(--default-cave-image);
-		}
+		--cave-image: var(--third-cave-image);
 	}
 
 	div:nth-child(4)>a[href^="cave.php?"] {
-
-		img {
-			background-image: var(--fourth-cave-image), var(--default-cave-image);
-		}
+		--cave-image: var(--fourth-cave-image);
 	}
 
 	div:nth-child(5)>a[href^="cave.php?"] {
-
-		img {
-			background-image: var(--fifth-cave-image), var(--default-cave-image);
-		}
+		--cave-image: var(--fifth-cave-image);
 	}
 
 	div:nth-child(6)>a[href^="cave.php?"] {
-
-		img {
-			background-image: var(--sixth-cave-image), var(--default-cave-image);
-		}
+		--cave-image: var(--sixth-cave-image);
 	}
 
 	/* unused */
@@ -4267,38 +4268,44 @@ div.col-md-4.col-xs-6.center>a[href^="lionoverview.php"] {
 /* ------------------- mound header images ------------------- */
 
 #fraMoundList {
+	
+	--mound-image: var(--default-mound-image);
 
+	div.mound-grid::after {
+		content: " ";
+        display: block;
+        width: 100%;
+        height: 8em;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: var(--default-mound-image);
+		background-size: cover;
+		z-index: 0;
+	}
+
+	div>a img {
+		background-image: var(--mound-image);
+	}
 
 	/* unsorted */
 	div>a[href*="unsorted-beetles.php"] {
-
-		img {
-			background-image: var(--unsorted-mound-image), var(--default-mound-image);
-		}
+		--mound-image: var(--unsorted-mound-image);
 	}
 
 	/* first */
 	div.col-md-3.col-xs-4.center:nth-child(1)>a[href^="mound.php?"]>div {
-
-		img {
-			background-image: var(--first-mound-image), var(--default-mound-image);
-		}
+		--mound-image: var(--first-mound-image);
 	}
 
 	/* second */
 	div.col-md-3.col-xs-4.center:nth-child(2)>a[href^="mound.php?"]>div {
-
-		img {
-			background-image: var(--second-mound-image), var(--default-mound-image);
-		}
+		--mound-image: var(--second-mound-image);
 	}
 
 	/* third */
 	div.col-md-3.col-xs-4.center:nth-child(3)>a[href^="mound.php?"]>div {
-
-		img {
-			background-image: var(--third-mound-image), var(--default-mound-image);
-		}
+		--mound-image: var(--third-mound-image);
 	}
 
 	/* unused */
@@ -6058,7 +6065,7 @@ center > form[method="post"]:has(#reclaim) {
 	flex-direction: column;
 	align-content: center;
 	align-items: center;
-	margin-bottom: 15px;
+	margin: 15px 0;
 	padding-bottom: 20px;
 	position: relative;
 	
@@ -6077,12 +6084,6 @@ center > form[method="post"]:has(#reclaim) {
 		background: var(--discord-lighter);
 		padding: 8px 15px;
 		margin-bottom: 20px;
-		
-		
-		
-		
-		
-		
 	
 		&::before {
 			content: " ";
