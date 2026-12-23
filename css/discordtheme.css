@@ -773,7 +773,7 @@ body {
 /* emojis */
 #fraProfileContent span {
 	
-	&.three, &.pat, &.blush, &.ha, &.cool, &.snuh-2026 {
+	&.three, &.pat, &.blush, &.ha, &.wink, &.cool, &.snuh-2026 {
 		display: inline-block;
 		vertical-align: bottom;
 		height: 20px;
@@ -796,6 +796,10 @@ body {
 
 	&.cool {
 		content: url(https://static.lioden.com/images/emotes/cool.png);
+	}
+
+	&.wink {
+		content: url(https://static.lioden.com/images/emotes/wink.png);
 	}
 	
 	&.ha {
@@ -852,7 +856,7 @@ body {
 div.pinned-box {
 	background-color: var(--discord-mid);
 	/* display: block; */
-	font-size: 13px;
+	/* font-size: 13px; */
 	border: 1px solid var(--discord-border);
 	padding: 11px;
 	border-radius: 10px;
@@ -898,6 +902,32 @@ div.pinned-message {
 
 	p, h1, h2, h3, h4, h5, span.small:not(p>span) {
 		margin-bottom: 10px;
+	}
+
+	li + br + code {
+		white-space: pre-line;
+        display: inline-block;
+        width: 80%;
+        text-wrap: nowrap;
+        overflow-x: overlay;
+        overflow-y: clip;
+		background-color: var(--discord-lighter);
+		border: solid 1px var(--discord-light-border);
+		padding: 8px;
+		color: inherit;
+		margin: 4px 0;
+	}
+
+	li code {
+		white-space: pre-line;
+        display: inline-block;
+		background-color: var(--discord-lighter);
+		border: solid 1px var(--discord-light-border);
+		color: inherit;
+	}
+
+	li img {
+		width: 80%;
 	}
 }
 
