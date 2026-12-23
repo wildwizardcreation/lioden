@@ -40,6 +40,50 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
+    
+    &:has(div.bg-credit) div.bg-credit,
+    &:has(div.cave-credit) div.cave-credit {
+        display: block;
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        min-height: 1em;
+        width: fit-content;
+        
+        a {
+            color: white;
+            width: 100%;
+       		height: 100%;
+        }
+        
+        a:hover {
+            color: #E8A137;
+        }
+        
+        a::before {
+        	content: var(--credit-type);
+        }
+    }
+}
+
+div.cave-credit {
+    --credit-type:  "Cave Credit";
+    margin-bottom: calc(1em + 30px);
+    
+}
+
+div.bg-credit {
+    --credit-type:  "Background Credit";
+}
+
+#pageContainer {
+/*     .featured-lion ~ br {
+    	display: none;
+	} */
+    
+/*     .featured-lion ~ p {
+        display: block;
+    } */
 }
 
 .featured-lion p {
@@ -109,7 +153,22 @@ body:has(#pageContainer table#pride a[href$="cid=374800"]) {
 }
 
 /* ------- Waterfall Cavern // Main Pride ------- */
+/* cid=351831 */
 
+body:has(#pageContainer table#pride a[href$="cid=351831"]) {
+    --bg-image: url("https://cdnb.artstation.com/p/assets/images/images/005/541/057/large/jb-casacop-paint02.jpg");
+    --cave-image: url("https://i.pinimg.com/736x/e3/ec/d3/e3ecd3191d2e0918f5fb5349fbd85e1c.jpg");
+    
+    hr + br {
+        display: none;
+    }
+    
+    h1,h2,h3,h4,h5 {
+        &+ br {
+            display: none;
+        }
+    }
+}
 
 /* ------- Divinity Pool // Projects ------- */
 /* cid=471131 */
