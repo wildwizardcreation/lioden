@@ -906,7 +906,7 @@ div.pinned-message {
 
 	li pre {
 		white-space: pre-line;
-        display: inline-block;
+        display: block;
         width: 80%;
         text-wrap: nowrap;
         overflow-x: overlay;
@@ -928,7 +928,7 @@ div.pinned-message {
 
 	li img {
 		display: block;
-		width: 80%;
+		max-width: 80%;
 	}
 }
 
