@@ -1,3 +1,9 @@
+:root {
+    --bg-image: url("https://static.lioden.com/images/layout/background.jpg") fixed;
+    --cave-image: url("https://static.lioden.com/images/cave/default.png");
+
+}
+
 
 .hidden, [hidden] {
     display: none;
@@ -7,33 +13,67 @@ p.center.b {
     margin: 5px 0;
 }
 
+tr, h1.center {
+	image-rendering: pixelated;
+	position: relative;
+}
+
+.table {
+	border: none;
+}
+
+table .right {
+	position: static !important;	
+}
+
+h1.center {
+    width: fit-content;
+    margin: 0 auto;
+    text-wrap: nowrap;
+    padding: 16px;
+}
+
+
+body {
+    background: #4F1D0C var(--bg-image);
+    background-position: top center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.lionImage.featured-lion {
+    min-height: 500px;
+    position: relative;
+    background-image: var(--cave-image);
+    background-size: cover;
+
+    >img[src="//static.lioden.com/images/cave/default.png"] {
+        display: none;
+    }
+}
+
+.lionImage.featured-lion:has(.lion-image-block) {
+
+
+    >img[src="//static.lioden.com/images/cave/default.png"] {
+        display: none;
+    }
+}
 
 /* ------- The Cavern's Maw // For Sale ------- */
 /* cid=352756 */
 
-
-body:has(#pride a[href$="cid=352756"]) {
-    background-image: url("https://cdnb.artstation.com/p/assets/images/images/023/492/419/4k/brian-bellamy-redo.jpg");
-    background-position: top center;
-    background-size: cover;
-}
-
-#pageContainer:has(tbody>tr>th>a[href$="cid=352756"])
-.lionImage.featured-lion {
-    position: relative;
+body:has(#pageContainer table#pride a[href$="cid=352756"]) {
     
-    &::before {
-        content: " ";
-        background-image: url("https://cdna.artstation.com/p/assets/images/images/054/395/108/large/roan-larsen-forestgrottoartstation.jpg");
-        height: 100%;
-        width: 100%;
-        display: block;
-        position: absolute;
-        background-size: cover;
+    --cave-image: url("https://cdna.artstation.com/p/assets/images/images/054/395/108/large/roan-larsen-forestgrottoartstation.jpg");
+    --bg-image: url("https://cdnb.artstation.com/p/assets/images/images/023/492/419/4k/brian-bellamy-redo.jpg");
+    
+    
+    .lionImage.featured-lion {
+        
+
     }
-
 }
-
 
 
 /* ------- Mossy Nook // Prides and Joys ------- */
@@ -50,6 +90,55 @@ body:has(#pride a[href$="cid=352756"]) {
             
         }
     }
+}
 
+
+/* ------- The Stone Perch // Heritageless ------- */
+/* cid=374800 */
+
+body:has(#pageContainer table#pride a[href$="cid=374800"]) {
+/*     --bg-image: url("https://i.pinimg.com/736x/e3/ec/d3/e3ecd3191d2e0918f5fb5349fbd85e1c.jpg"); */
+    --cave-image: url("https://i.pinimg.com/736x/e3/ec/d3/e3ecd3191d2e0918f5fb5349fbd85e1c.jpg");
+    .lionImage.featured-lion {
+        
+        >img {
+            display: none;
+        }
+
+    }
+}
+
+/* ------- Waterfall Cavern // Main Pride ------- */
+
+
+/* ------- Divinity Pool // Projects ------- */
+/* cid=471131 */
+
+body:has(#pageContainer table#pride a[href$="cid=471131"]) {
+    --bg-image: url("https://cdnb.artstation.com/p/assets/images/images/082/154/243/large/vasily-provotorov-cam-screen-hole-0049.jpg");
+    --cave-image: url("https://cdnb.artstation.com/p/assets/images/images/082/154/233/large/vasily-provotorov-cam-screen-hole-0043.jpg");
     
+    &::before {
+        content: "";
+        position: fixed;
+        inset: -30px 0;
+        background: var(--bg-image) no-repeat;
+        background-size: cover;
+		background-position-x: 65%;
+        z-index: -1;
+    }
+    
+    background: black !important;
+    
+    
+    .lionImage.featured-lion {
+   		background-size: 170%;
+        background-position: center 20%;
+        
+        
+        >img {
+            display: none;
+        }
+
+    }
 }
