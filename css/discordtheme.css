@@ -1664,6 +1664,47 @@ center div.feature:has(img[src*="/snuhlions/"]) {
 
 /* probably a little overkill but!! not my fault the devs wont give these things classes!!! >:[ */
 
+body:has(#pageSidebar .panel img[src*="icon_stinkbug"]) #pageContainer>center {
+	.alert:has(a[href^="/territory.php"]),
+	.alert:has(a[href^="/territory.php"]) ~ .alert-success  {
+		/* color: blue; */
+		display: flex !important;
+		justify-content: center;
+		flex-wrap: wrap;
+		align-items: center;
+		img {
+			width: 100%;
+			max-height: 36px;
+			object-fit: contain;
+			order: -1;
+		}
+		
+		b {
+			display: inline;
+			margin-right: -8px;
+		}
+		
+		a {
+			background: none;
+			padding: 0;
+			margin: 0;
+			margin-right: -8px;
+		}
+		a:hover {
+			text-decoration: underline;
+		}
+	}
+}
+
+
+
+
+
+
+
+
+
+
 /* owner pov (refer link)
 center:has(#player :is(a[href*="refer"])) */
 
