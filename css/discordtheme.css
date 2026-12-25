@@ -256,6 +256,7 @@ https://emoji.gg/user/bet.official
 	--snuhmas-2026: url("https://wildwizardcreation.github.io/lioden/assets/icons/2026-snuhmas.gif");
 
 	/* default ui icons */
+	--chevron-right: url("https://wildwizardcreation.github.io/discord-assets/icons/ui/nav/chevron-right.svg");
 	--invite-icon: url("https://cdn3.emoji.gg/emojis/9437-invite.png");
 	--pinned-icon: url("https://wildwizardcreation.github.io/discord-assets/icons/ui/pin.svg");
 	--settings-icon: url("https://cdn3.emoji.gg/emojis/2888-settings.png");
@@ -731,9 +732,6 @@ body {
 }
 
 
-
-
-
 /* main section */
 .container.main {
 	box-shadow: none;
@@ -931,6 +929,115 @@ div.pinned-message {
 		max-width: 80%;
 	}
 }
+
+/* fake details/summary test. soooo scuffed leave me alone lmao */
+
+.collapse-box,
+.collapse-check {
+	margin: 0;
+	padding: 0;
+	color: var(--discord-white);
+}
+
+.collapse-box {
+/* easier to match the checkbox height to the text */
+	--summary-size: 16px;
+	--box-padding: 10px;
+	--speed: 0.3s;
+
+	position: relative;
+	display: grid;
+	grid-template-rows: auto 0fr;
+	align-content: start;
+	overflow: hidden;
+	background-color: var(--discord-mid);
+	border: solid 1px var(--discord-border);
+	border-radius: 8px;
+	padding: var(--box-padding);
+	margin-bottom: 10px;
+	transition: grid-template-rows var(--speed) ease;
+
+	.summary {
+		position: relative;
+		padding: 0 4px;
+	}
+
+	.summary h3 {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		z-index: 2;
+		pointer-events: none;
+		font-size: var(--summary-size);
+		margin-bottom: 0 !important;
+	}
+
+	/* chevron */
+	.summary h3::after {
+		content: " ";
+		min-height: var(--summary-size);
+		height: 24px;
+		width: auto;
+		aspect-ratio: 1 / 1;
+		background-image: var(--chevron-right);
+		background-size: var(--icon-size);
+		background-position: center;
+		transition: transform var(--speed) ease;
+	}
+
+	.summary:has(.collapse-check:checked) h3::after {
+		transform: rotate(90deg);
+	}
+
+	/* invisible click area over the summary */
+	.collapse-check {
+		appearance: none;
+		position: absolute;
+		z-index: 1;
+		margin: 0 !important;
+		/* accounting for the border */
+		top: calc(var(--box-padding) * -1);
+		left: calc(var(--box-padding) * -1);
+		width: calc(100% + var(--box-padding) * 2);
+		height: calc(100% + var(--box-padding) * 2);
+		border-radius: 7px;
+		background-color: transparent;
+		cursor: pointer;
+		z-index: 0;
+		transition: background-color 0.15s ease;
+
+		&:focus,
+		&:focus-visible,
+		&:focus-within {
+			outline: none !important;
+		}
+	}
+
+	.collapse-check:hover {
+		background-color: var(--discord-light);
+	}
+
+	.details {
+		min-height: 0;
+		opacity: 0;
+		visibility: hidden;
+		transition: visibility var(--speed);
+	}
+
+	&:has(.collapse-check:checked) .details {
+		opacity: 1;
+		visibility: visible;
+		padding-top: 16px;
+		margin-bottom: calc(-1 * var(--box-padding));
+	}
+	
+}
+
+.collapse-box:has(.collapse-check:checked) {
+	grid-template-rows: auto 1fr;
+}
+
 
 div.pinned-message div[class^="images-"] {
 
@@ -7832,6 +7939,22 @@ trying to move "specific" ones to background-image vars to keep things clean */
 	a[href="/territory.php?id=540093"],
 	a[href="/territory.php?id=359117"],
 	a[href="/territory.php?id=186525"],
+	a[href="/territory.php?id=418449"],
+	a[href="/territory.php?id=530539"],
+	a[href="/territory.php?id=229608"],
+	a[href="/territory.php?id=277690"],
+	a[href="/territory.php?id=233282"],
+	a[href="/territory.php?id=268364"],
+	a[href="/territory.php?id=523582"],
+	a[href="/territory.php?id=546773"],
+	a[href="/territory.php?id=546773"],
+	a[href="/territory.php?id=189505"],
+	a[href="/territory.php?id=423458"],
+	a[href="/territory.php?id=493468"],
+	a[href="/territory.php?id=609176"],
+	a[href="/territory.php?id=65645"],
+	a[href="/territory.php?id=455980"],
+	a[href="/territory.php?id=354990"],
 	a[href="placeholder"]
 ) {
 
